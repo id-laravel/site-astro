@@ -41,7 +41,7 @@ Buka terminal, console, atau command prompt, masuk ke webroot folder Anda dan ja
 Composer akan bekerja untuk Anda, mendownload laravel versi terakhir beserta semua library yang dibutuhkan.
 
 <figure>
-![](missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/laravel-installation-process.png)
+	<img src="missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/laravel-installation-process.png" alt="" />
 	<figcaption>Proses instalasi laravel</figcaption>
 </figure>
 
@@ -71,7 +71,7 @@ Cara ini tidak dianjurkan karena file tersebut tidak dijamin up to date. Artinya
 ### Welcome To Laravel
 
 <figure>
-![](missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/laravel-welcome.png)
+	<img src="missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/laravel-welcome.png" alt="" />
 	<figcaption>Selamat datang di laravel</figcaption>
 </figure>
 

@@ -11,7 +11,7 @@ Woohoo… framework baru lagi? Mungkin pertanyaan Anda sama dengan saya, sudah a
 Kemunculan framework bisa dikatakan mirip dengan kondisi partai di Indonesia, setiap musim selalu saja ada yang baru, dengan ideologi yang sebenarnya ga beda-beda jauh dari yang sudah ada. Kalau bukan performa yang sangat cepat, pasti yang diandalkan adalah kecepatan development dimana berbagai macam kebutuhan standard seperti autentikasi, form validation, dan query ke database sudah disediakan out of the box.
 
 <figure>
-![](missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/bendera-partai.jpg)
+	<img src="missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/bendera-partai.jpg" alt="" />
 	<figcaption>Framework PHP = partai di Indonesia, kebanyakan, ideologinya mirip-mirip</figcaption>
 </figure>
 
@@ -105,7 +105,7 @@ Dan seluruh library yang Anda butuhkan akan otomatis didownload dan siap digunak
 ### Official Website yang Keren
 
 <figure>
-![](missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/website%20laravel.png)
+	<img src="missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/website%20laravel.png" alt="" />
 	<figcaption>Tampilan homepage laravel.com</figcaption>
 </figure>
 
