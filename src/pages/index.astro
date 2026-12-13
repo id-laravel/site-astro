@@ -4,40 +4,59 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import PostIndex from "@/components/PostIndex.astro";
 import IndexFilters from "@/components/IndexFilters.astro";
+import StartHere from "@/components/StartHere.astro";
+import { START_HERE } from "@/lib/start-here";
 import { categoriesWithCounts, dayKey, getPosts } from "@/lib/posts";
 import { site } from "@/lib/site";
 
 const posts = await getPosts();
 const categories = categoriesWithCounts(posts);
 const newest = dayKey(posts[0].data.pubDatetime).slice(0, 4);
+const start = START_HERE.map(id => posts.find(post => post.id === id)).filter(
+  post => post !== undefined
+);
 ---
 
 <Layout>
   <Header />
   <main
     id="main-content"
-    class="app-layout pt-8 pb-12 sm:pt-10"
+    class="app-layout pt-8 pb-12 sm:pt-12"
     data-pagefind-ignore
   >
-    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-      <h1 class="text-2xl/8 font-semibold tracking-[-0.01em] text-balance">
-        Catatan Laravel berbahasa Indonesia
-      </h1>
+    <h1
+      class="max-w-3xl text-3xl/9 font-semibold tracking-[-0.015em] text-balance sm:text-4xl/11"
+    >
+      Catatan Laravel berbahasa <mark class="hl-mark">Indonesia</mark>
+    </h1>
+    <p class="font-meta text-muted-foreground mt-3 text-xs">
+      {posts.length} catatan, {site.since}&ndash;{newest}, ditulis komunitas
+    </p>
+
+    <div class="mt-8">
+      <StartHere posts={start} />
+    </div>
+
+    <div class="border-foreground mt-12 border-t-2 pt-6">
+      <h2 class="font-meta text-foreground text-xs font-semibold">
+        Semua catatan
+      </h2>
+      <div class="mt-4">
+        <IndexFilters categories={categories} total={posts.length} />
+      </div>
+
       <p
         data-index-count
         aria-live="polite"
-        class="font-meta text-muted-foreground text-xs"
+        class="font-meta text-muted-foreground mt-6 max-w-2xl text-xs/5"
       >
-        {posts.length} catatan, {site.since}&ndash;{newest}
+        L10 = Laravel 10 adalah versi terbaru saat catatan terbit. Makin kecil
+        angkanya, makin lama catatannya.
       </p>
-    </div>
 
-    <div class="mt-5">
-      <IndexFilters categories={categories} total={posts.length} />
-    </div>
-
-    <div class="mt-6">
-      <PostIndex posts={posts} />
+      <div class="mt-3">
+        <PostIndex posts={posts} />
+      </div>
     </div>
   </main>
   <Footer />
@@ -48,7 +67,7 @@ const newest = dayKey(posts[0].data.pubDatetime).slice(0, 4);
     return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
   }
 
-  // The search box only makes sense with JavaScript, so it ships hidden.
+  // The filter box only makes sense with JavaScript, so it ships hidden.
   for (const wrap of document.querySelectorAll<HTMLElement>(
     "[data-index-search-wrap]"
   ))
@@ -57,11 +76,15 @@ const newest = dayKey(posts[0].data.pubDatetime).slice(0, 4);
   const input = document.querySelector<HTMLInputElement>("[data-index-search]");
   const index = document.querySelector<HTMLElement>("[data-index]");
   const count = document.querySelector<HTMLElement>("[data-index-count]");
+  const fulltext = document.querySelector<HTMLAnchorElement>(
+    "[data-fulltext-link]"
+  );
   const original = count?.textContent ?? "";
 
   input?.addEventListener("input", () => {
     if (!index) return;
-    const tokens = normalize(input.value).split(/\s+/).filter(Boolean);
+    const raw = input.value.trim();
+    const tokens = normalize(raw).split(/\s+/).filter(Boolean);
     let visible = 0;
 
     for (const row of index.querySelectorAll<HTMLElement>("[data-row]")) {
@@ -82,6 +105,13 @@ const newest = dayKey(posts[0].data.pubDatetime).slice(0, 4);
       visible > 0;
     if (count)
       count.textContent =
-        tokens.length > 0 ? `${visible} catatan cocok` : original;
+        tokens.length > 0 ? `${visible} catatan cocok dengan judul` : original;
+
+    // Titles are only part of the story: offer the full-text search too.
+    if (fulltext) {
+      fulltext.hidden = tokens.length === 0;
+      fulltext.href = `/search/?q=${encodeURIComponent(raw)}`;
+      fulltext.textContent = `Cari “${raw}” di isi semua catatan →`;
+    }
   });
 </script>

@@ -85,6 +85,13 @@ a:focus-visible.hl-target {
   }
 }
 
+/* A marked word: the highlighter as a static background behind ink. */
+.hl-mark {
+  background-image: linear-gradient(transparent 62%, var(--hl) 62%);
+  color: inherit;
+  padding-inline: 0.05em;
+}
+
 ::selection {
   background-color: var(--hl);
   color: var(--foreground);

@@ -1,0 +1,60 @@
+---
+import { laravelEra } from "@/lib/era";
+import { dayKey, type Post } from "@/lib/posts";
+import { getPostUrl } from "@/utils/getPostPaths";
+
+type Props = { posts: Post[]; compact?: boolean };
+const { posts, compact = false } = Astro.props;
+---
+
+<section aria-labelledby="mulai-dari-sini">
+  <h2
+    id="mulai-dari-sini"
+    class="font-meta text-foreground text-xs font-semibold"
+  >
+    Mulai dari sini
+  </h2>
+  {
+    !compact && (
+      <p class="text-muted-foreground mt-1 max-w-2xl text-base/7">
+        Lima tulisan yang konsepnya paling tahan lama. Penanda L di kanan
+        menunjukkan umur tulisan.
+      </p>
+    )
+  }
+  <ol class="mt-3">
+    {
+      posts.map((post, index) => {
+        const era = laravelEra(dayKey(post.data.pubDatetime));
+        return (
+          <li>
+            <a
+              href={getPostUrl(post.id, post.filePath)}
+              class="group border-border focus-visible:outline-foreground grid grid-cols-[2rem_minmax(0,1fr)_auto] items-baseline gap-x-3 border-t py-3 focus-visible:-outline-offset-2"
+            >
+              <span class="font-meta text-muted-foreground text-xs tabular-nums">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span>
+                <span class="text-lg/7 font-medium text-pretty">
+                  <span class="hl-target">{post.data.title}</span>
+                </span>
+                {!compact && (
+                  <span class="text-muted-foreground mt-0.5 line-clamp-1 text-base/6 max-sm:hidden">
+                    {post.data.description}
+                  </span>
+                )}
+              </span>
+              <span
+                class="font-meta border-foreground/30 text-foreground border px-1.5 text-xs"
+                title={`Ditulis saat ${era.name} adalah versi terbaru`}
+              >
+                {era.short}
+              </span>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ol>
+</section>

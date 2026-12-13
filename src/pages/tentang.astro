@@ -1,19 +1,47 @@
 ---
 import Page from "@/components/Page.astro";
-import { getPosts } from "@/lib/posts";
+import { dayKey, getPosts } from "@/lib/posts";
 import { site, trademark } from "@/lib/site";
 
 const posts = await getPosts();
-const counts = new Map<string, number>();
-for (const post of posts)
-  counts.set(post.data.author, (counts.get(post.data.author) ?? 0) + 1);
-const authors = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+const byAuthor = new Map<string, { count: number; from: string; to: string }>();
+for (const post of posts) {
+  const year = dayKey(post.data.pubDatetime).slice(0, 4);
+  const entry = byAuthor.get(post.data.author);
+  if (!entry)
+    byAuthor.set(post.data.author, { count: 1, from: year, to: year });
+  else {
+    entry.count += 1;
+    if (year < entry.from) entry.from = year;
+    if (year > entry.to) entry.to = year;
+  }
+}
+const authors = [...byAuthor.entries()].sort((a, b) => b[1].count - a[1].count);
+const years = (from: string, to: string) =>
+  from === to ? from : `${from}–${to}`;
+const newest = dayKey(posts[0].data.pubDatetime).slice(0, 4);
+const stats = [
+  [String(posts.length), "catatan"],
+  [`${site.since}–${newest}`, "rentang tahun"],
+  [String(authors.length), "penulis"],
+];
 ---
 
 <Page
   title="Tentang ID Laravel"
   description="Sejarah dan kontributor di balik ID Laravel."
 >
+  <dl class="border-foreground mt-8 grid grid-cols-3 gap-4 border-y-2 py-4">
+    {
+      stats.map(([value, label]) => (
+        <div>
+          <dt class="font-meta text-muted-foreground text-xs">{label}</dt>
+          <dd class="mt-1 text-2xl/8 font-semibold tabular-nums">{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
   <div class="app-prose mt-8">
     <p>
       ID Laravel lahir pada {site.since} sebagai tempat menulis tutorial Laravel dalam
@@ -27,37 +55,52 @@ const authors = [...counts.entries()].sort((a, b) => b[1] - a[1]);
       konsep di baliknya sebagian besar masih relevan, dan arsip ini juga catatan
       sejarah bagaimana komunitas kita tumbuh.
     </p>
-    <h2>Siapa yang menulis</h2>
-    <p>
+  </div>
+
+  <section class="mt-10">
+    <h2 class="text-2xl/8 font-semibold tracking-[-0.015em]">
+      Siapa yang menulis
+    </h2>
+    <p class="text-muted-foreground mt-2 text-base/7">
       Hampir semua tulisan di sini kontribusi sukarela dari praktisi yang
-      memakai Laravel sehari-hari (konten bersponsor diberi label tersendiri):
+      memakai Laravel sehari-hari. Konten bersponsor diberi label tersendiri.
     </p>
-    <ul>
+    <ul class="mt-4">
       {
-        authors.map(([name, count]) => (
-          <li>
-            {name}, {count} artikel
+        authors.map(([name, info]) => (
+          <li class="border-border flex flex-wrap items-baseline justify-between gap-x-6 border-t py-2.5">
+            <span class="text-lg/7 font-medium">{name}</span>
+            <span class="font-meta text-muted-foreground text-xs">
+              {years(info.from, info.to)} · {info.count} artikel
+            </span>
           </li>
         ))
       }
     </ul>
+  </section>
+
+  <div class="app-prose mt-10">
     <h2>Situs komunitas, bukan situs resmi</h2>
     <p>
       {trademark.disclaimer} Kami menulis <em>tentang</em> Laravel sebagai pengguna,
       bukan atas nama pemilik mereknya. Untuk dokumentasi resmi, rilis, dan pengumuman,
-      rujuklah selalu ke <a href="https://laravel.com">laravel.com</a>.
+      rujuklah selalu ke{" "}<a href="https://laravel.com">laravel.com</a>.
     </p>
     <p>
       {trademark.notice} Penggunaan nama tersebut di situs ini terbatas pada rujukan
       deskriptif (menyebut Laravel dalam artikel dan menjelaskan bahwa sesuatu dibangun
-      di atasnya), sebagaimana diizinkan
-      <a href={trademark.policyUrl}>kebijakan merek dagang mereka</a>.
+      di atasnya), sebagaimana diizinkan{" "}<a href={trademark.policyUrl}
+        >kebijakan merek dagang mereka</a
+      >.
     </p>
     <h2>Ikut menulis</h2>
     <p>
-      Punya pengalaman yang layak dibagikan? Kirimkan tulisan lewat
-      <a href={site.repo}>repositori GitHub</a> kami, atau sapa lewat
-      <a href={`mailto:${site.email}`}>{site.email}</a>.
+      Punya pengalaman yang layak dibagikan? Kirimkan tulisan lewat{" "}<a
+        href={site.repo}>repositori GitHub</a
+      >
+      {" "}kami, atau sapa lewat{" "}<a href={`mailto:${site.email}`}
+        >{site.email}</a
+      >.
     </p>
   </div>
 </Page>

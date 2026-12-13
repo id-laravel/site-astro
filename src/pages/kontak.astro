@@ -16,25 +16,26 @@ import { site } from "@/lib/site";
   <section class="border-foreground mt-10 border-y-2 py-6">
     <h2 class="text-xl/7 font-semibold">Mengirim tulisan</h2>
     <p class="text-muted-foreground mt-3 text-base/7">
-      Cara paling mudah lewat GitHub: tambahkan satu berkas Markdown di
-      <code class="font-meta bg-muted px-1.5 py-0.5 text-sm"
+      Cara paling mudah lewat GitHub: tambahkan satu berkas Markdown di{
+        " "
+      }<code class="font-meta bg-muted px-1.5 py-0.5 text-sm"
         >src/content/posts/</code
-      >
-      lalu buka pull request. Belum terbiasa dengan Git? Kirim saja naskahnya lewat
-      email, biar kami yang bantu memasukkan.
+      >{" "}lalu buka pull request. Belum terbiasa dengan Git? Kirim saja
+      naskahnya lewat email, biar kami yang bantu memasukkan.
     </p>
-    <p class="font-meta mt-5 flex flex-wrap gap-x-6 text-sm">
+    <p class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
       <a
         href={site.repo}
-        class="inline-flex min-h-11 items-center font-semibold"
+        class="bg-foreground text-background hover:bg-foreground/85 inline-flex min-h-11 items-center px-5 text-base font-semibold"
       >
-        <span class="hl-target">Buka repositori</span>
+        Buka repositori
       </a>
       <a
         href={`mailto:${site.email}?subject=Kontribusi%20tulisan`}
-        class="text-muted-foreground inline-flex min-h-11 items-center underline underline-offset-4"
-        >Kirim lewat email</a
+        class="inline-flex min-h-11 items-center text-base font-semibold underline underline-offset-4"
       >
+        Kirim lewat email
+      </a>
     </p>
   </section>
 
@@ -59,8 +60,9 @@ import { site } from "@/lib/site";
   </section>
 
   <p class="text-muted-foreground mt-10 text-base/7">
-    Untuk hal lain, seperti kritik, saran, atau sekadar menyapa, kirim email ke
-    <a
+    Untuk hal lain, seperti kritik, saran, atau sekadar menyapa, kirim email ke{
+      " "
+    }<a
       href={`mailto:${site.email}`}
       class="text-foreground font-medium underline underline-offset-4"
       >{site.email}</a

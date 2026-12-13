@@ -59,6 +59,8 @@ const sections = [
     ],
   },
 ];
+const host = (href: string) =>
+  new URL(href).host + new URL(href).pathname.replace(/\/$/, "");
 ---
 
 <Page
@@ -73,7 +75,9 @@ const sections = [
   {
     sections.map(section => (
       <section class="mt-12">
-        <h2 class="font-meta text-muted-foreground text-xs">{section.title}</h2>
+        <h2 class="font-meta text-foreground text-xs font-semibold">
+          {section.title}
+        </h2>
         <ul class="mt-2">
           {section.items.map(item => (
             <li>
@@ -81,10 +85,15 @@ const sections = [
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="border-border block border-t py-4"
+                class="border-border block min-h-11 border-t py-4"
               >
-                <span class="text-lg/7 font-medium">
-                  <span class="hl-target">{item.title}</span>
+                <span class="flex items-baseline justify-between gap-4">
+                  <span class="text-lg/7 font-medium">
+                    <span class="hl-target">{item.title}</span>
+                  </span>
+                  <span class="font-meta text-muted-foreground shrink-0 text-xs">
+                    {host(item.href)} ↗
+                  </span>
                 </span>
                 <span class="text-muted-foreground mt-1 block text-base/7">
                   {item.description}

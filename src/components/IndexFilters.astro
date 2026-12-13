@@ -1,32 +1,49 @@
 ---
+type Category = { slug: string; name: string; count: number };
 type Props = {
-  categories: { slug: string; name: string; count: number }[];
+  categories: Category[];
   total: number;
   currentSlug?: string;
   search?: boolean;
 };
 const { categories, total, currentSlug, search = true } = Astro.props;
 
+// Fourteen chips push the first posts off the screen: show the busiest few,
+// keep the rest one disclosure away (still plain links, no JavaScript needed).
+const TOP = 6;
+const sorted = [...categories].sort((a, b) => b.count - a.count);
+const top = sorted.slice(0, TOP);
+const rest = sorted.slice(TOP);
+const restOpen = rest.some(category => category.slug === currentSlug);
+
 const chip =
-  "group font-meta border-foreground/60 hover:bg-hl hover:text-foreground aria-[current=page]:bg-hl aria-[current=page]:border-foreground inline-flex min-h-11 shrink-0 items-center gap-2 border px-3 text-xs sm:min-h-9";
+  "group font-meta border-foreground/60 hover:bg-hl hover:text-foreground aria-[current=page]:bg-hl aria-[current=page]:border-foreground inline-flex min-h-11 shrink-0 items-center gap-2 border px-3 text-xs active:translate-y-px sm:min-h-9";
 ---
 
 <div class="space-y-4">
   {
     search && (
-      <label class="block" data-index-search-wrap hidden>
-        <span class="sr-only">Cari judul catatan</span>
-        <input
-          type="search"
-          data-index-search
-          autocomplete="off"
-          placeholder="cari judul, misalnya: eloquent"
-          class="border-foreground font-meta placeholder:text-muted-foreground block min-h-11 w-full border-0 border-b-2 bg-transparent px-0 text-base focus:border-b-4 focus:outline-none sm:text-sm"
+      <div data-index-search-wrap hidden>
+        <label class="block">
+          <span class="sr-only">Saring judul catatan</span>
+          <input
+            type="search"
+            data-index-search
+            autocomplete="off"
+            placeholder="saring judul, misalnya: eloquent"
+            class="border-foreground font-meta placeholder:text-muted-foreground block min-h-11 w-full border-0 border-b-2 bg-transparent px-0 text-base focus:border-b-4 focus:outline-none sm:text-sm"
+          />
+        </label>
+        <a
+          href="/search/"
+          data-fulltext-link
+          hidden
+          class="font-meta text-foreground mt-2 inline-flex min-h-11 items-center text-xs underline underline-offset-4"
         />
-      </label>
+      </div>
     )
   }
-  <nav aria-label="Kategori">
+  <nav aria-label="Kategori" class="space-y-2">
     <ul
       class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
     >
@@ -42,7 +59,7 @@ const chip =
         </a>
       </li>
       {
-        categories.map(category => (
+        top.map(category => (
           <li>
             <a
               href={`/kategori/${category.slug}/`}
@@ -58,5 +75,32 @@ const chip =
         ))
       }
     </ul>
+    {
+      rest.length > 0 && (
+        <details open={restOpen}>
+          <summary class="font-meta text-muted-foreground hover:text-foreground inline-flex min-h-11 cursor-pointer items-center text-xs underline underline-offset-4 sm:min-h-9">
+            Kategori lainnya ({rest.length})
+          </summary>
+          <ul class="mt-2 flex flex-wrap gap-2">
+            {rest.map(category => (
+              <li>
+                <a
+                  href={`/kategori/${category.slug}/`}
+                  aria-current={
+                    currentSlug === category.slug ? "page" : undefined
+                  }
+                  class={chip}
+                >
+                  {category.name}{" "}
+                  <span class="opacity-80 group-aria-[current=page]:opacity-100">
+                    {category.count}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
   </nav>
 </div>
