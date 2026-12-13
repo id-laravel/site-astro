@@ -30,8 +30,8 @@ Dasar kode: tema [AstroPaper](https://github.com/satnaing/astro-paper) v7.2.1 (M
 ## Era Laravel
 `src/lib/era.ts`: Laravel 4 sebelum 2015-02-04; 5 sampai 2019-09-02; 6, 7, 8, 9, 10 dari rilis pertama masing-masing. Perkiraan versi terbaru pada tanggal tulis, bukan versi yang disebut artikel. Batas L4/L5 dan L5/L6 dari ingatan (**asumsi**), L6+ dari rilis GitHub laravel/framework. Tambah era baru sebelum artikel yang lebih baru dari L10 masuk.
 
-## Statis di Cloudflare (gratis)
-- Dilayani sebagai aset statis Cloudflare Workers (Workers Builds); `wrangler.jsonc` menunjuk ke `dist`, `not_found_handling: 404-page`. Build command `npm run build` (astro check, astro build, indeks Pagefind). Node dipin di `.node-version` (22; image Workers Builds memasang 22.23.4, Astro 7 butuh >= 22.23.4). URL tanpa slash dialihkan 307 ke versi bergaris miring.
+## Statis di Cloudflare Pages (gratis)
+- Build command `npm run build` (astro check, astro build, indeks Pagefind), output `dist`. Node dipin di `.node-version` (22.23.4; Astro 7 butuh >= 22.23.4). URL tanpa slash dialihkan Pages ke versi bergaris miring.
 - `trailingSlash: "always"` + `build.format: "directory"`: URL `/post/<slug>/` identik dengan 42 URL situs lama (dibandingkan dengan sitemap live), jadi peringkat dan tautan masuk tidak berubah.
 - `public/_redirects`: `/arsip`, `/about`, `/contact`, `/blog/feed.atom`, `/feed.atom`, `/post/categories/*`. `public/google5a8bee822df35755.html` = verifikasi Search Console.
 - Batas gratis Pages: 20.000 berkas/situs, 25 MiB/berkas, 1 build bersamaan. Saat ini ±190 berkas, 7 MB.
