@@ -58,7 +58,7 @@ const pageLd = ldJson({
       {posts.length} catatan, {site.since}&ndash;{newest}, ditulis komunitas
     </p>
 
-    <div class="mt-8">
+    <div class="mt-8" data-start-here>
       <StartHere posts={start} />
     </div>
 
@@ -128,6 +128,9 @@ const pageLd = ldJson({
 
     index.querySelector<HTMLElement>("[data-index-empty]")!.hidden =
       visible > 0;
+    // Keep the matches on screen: the start-here block steps aside while filtering.
+    const startHere = document.querySelector<HTMLElement>("[data-start-here]");
+    if (startHere) startHere.hidden = tokens.length > 0;
     if (count)
       count.textContent =
         tokens.length > 0 ? `${visible} catatan cocok dengan judul` : original;

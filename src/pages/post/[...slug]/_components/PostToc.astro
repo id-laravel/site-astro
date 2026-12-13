@@ -29,13 +29,13 @@ const items = buildTocTree(headings);
             />
             <span
               aria-hidden="true"
-              class="text-foreground shrink-0 text-base group-open:hidden"
+              class="text-foreground w-6 shrink-0 text-center text-xl group-open:hidden"
             >
               +
             </span>
             <span
               aria-hidden="true"
-              class="text-foreground hidden shrink-0 text-base group-open:inline"
+              class="text-foreground hidden w-6 shrink-0 text-center text-xl group-open:inline"
             >
               &minus;
             </span>
@@ -310,6 +310,21 @@ const items = buildTocTree(headings);
   /* Narrow screens get the collapsible list instead of the side one. */
   .toc-mobile nav {
     max-height: 55dvh;
+  }
+  .toc-mobile li {
+    margin-block: 0;
+  }
+  .toc-mobile nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+  }
+  .toc-mobile nav a[aria-current="true"] {
+    background: var(--hl);
+    color: var(--color-foreground);
+    font-weight: 600;
+    text-decoration: none;
   }
   @media (min-width: 80rem) {
     .toc-mobile {

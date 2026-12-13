@@ -17,9 +17,20 @@
   const button = document.querySelector<HTMLButtonElement>("[data-back-top]");
   if (button) {
     let frame = 0;
+    let last = scrollY;
+    let shown = false;
     const update = () => {
       frame = 0;
-      button.hidden = scrollY < 900;
+      const delta = scrollY - last;
+      // Appears when heading back up, stays until the reader scrolls down
+      // again or returns to the intro, so it is there when scrolling stops.
+      if (Math.abs(delta) > 2) {
+        if (delta < 0) shown = true;
+        else shown = false;
+        last = scrollY;
+      }
+      if (scrollY <= 900) shown = false;
+      button.hidden = !shown;
     };
     addEventListener(
       "scroll",
