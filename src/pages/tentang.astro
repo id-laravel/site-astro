@@ -36,7 +36,9 @@ const stats = [
       stats.map(([value, label]) => (
         <div>
           <dt class="font-meta text-muted-foreground text-xs">{label}</dt>
-          <dd class="mt-1 text-2xl/8 font-semibold tabular-nums">{value}</dd>
+          <dd class="mt-1 text-xl/8 font-semibold whitespace-nowrap tabular-nums sm:text-2xl/8">
+            {value}
+          </dd>
         </div>
       ))
     }
@@ -68,7 +70,7 @@ const stats = [
     <ul class="mt-4">
       {
         authors.map(([name, info]) => (
-          <li class="border-border flex flex-wrap items-baseline justify-between gap-x-6 border-t py-2.5">
+          <li class="border-border flex flex-col gap-0.5 border-t py-2.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-6">
             <span class="text-lg/7 font-medium">{name}</span>
             <span class="font-meta text-muted-foreground text-xs">
               {years(info.from, info.to)} · {info.count} artikel
