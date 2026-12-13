@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { site, trademark } from "@/lib/site";
+
+type Props = { noMarginTop?: boolean } & HTMLAttributes<"footer">;
+const { noMarginTop = false, class: className, ...attrs } = Astro.props;
+
+const link =
+  "inline-flex min-h-11 items-center underline underline-offset-4 sm:min-h-9";
+---
+
+<footer
+  class:list={[
+    "border-foreground mt-20 border-t",
+    { "mt-auto": !noMarginTop },
+    className,
+  ]}
+  {...attrs}
+>
+  <div class="app-layout space-y-4 py-8">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
+      <p>
+        <span class="font-semibold">{site.name}</span>, komunitas sejak {
+          site.since
+        }.
+      </p>
+      <ul
+        class="font-meta text-muted-foreground flex flex-wrap gap-x-6 text-xs"
+      >
+        <li><a href="/kontak/" class={link}>Kirim tulisan</a></li>
+        <li><a href="/rss.xml" class={link}>RSS</a></li>
+        <li><a href={site.github} class={link}>GitHub</a></li>
+        <li><a href={`mailto:${site.email}`} class={link}>Surel</a></li>
+      </ul>
+    </div>
+    <p class="text-muted-foreground max-w-3xl text-xs/5">
+      {trademark.disclaimer}{" "}
+      {trademark.notice}{" "}
+      <a
+        href={trademark.policyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline underline-offset-2">Kebijakan merek dagang Laravel</a
+      >.
+    </p>
+  </div>
+</footer>

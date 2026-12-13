@@ -1,0 +1,99 @@
+---
+import Page from "@/components/Page.astro";
+
+const sections = [
+  {
+    title: "Rujukan utama",
+    items: [
+      {
+        title: "Dokumentasi Laravel",
+        description:
+          "Rujukan resmi dan paling mutakhir. Selalu mulai dari sini.",
+        href: "https://laravel.com/docs",
+      },
+      {
+        title: "Laravel News",
+        description:
+          "Kabar rilis, paket baru, dan artikel pilihan dari ekosistem Laravel.",
+        href: "https://laravel-news.com",
+      },
+      {
+        title: "Laracasts",
+        description: "Tutorial video dari dasar sampai topik lanjutan.",
+        href: "https://laracasts.com",
+      },
+    ],
+  },
+  {
+    title: "Laravel di luar PHP (beta)",
+    items: [
+      {
+        title: "Laravel Rust",
+        description:
+          "Framework full-stack berbasis Axum dan Tokio. Masih beta (Desember 2026): API bisa berubah sebelum 1.0, dan bukan jalur migrasi dari aplikasi Laravel PHP.",
+        href: "https://laravel.com/rust/docs",
+      },
+      {
+        title: "Laravel Go",
+        description:
+          "Framework full-stack berbasis net/http dan goroutine, juga masih beta (Desember 2026). Artikel di situs ini seluruhnya tentang Laravel PHP.",
+        href: "https://laravel.com/go/docs",
+      },
+    ],
+  },
+  {
+    title: "Dari Indonesia",
+    items: [
+      {
+        title: "Laravolt",
+        description:
+          "Platform admin untuk Laravel buatan Indonesia, lengkap dengan modul siap pakai.",
+        href: "https://github.com/laravolt/laravolt",
+      },
+      {
+        title: "Belajar PHP",
+        description:
+          "Materi belajar PHP dan pengembangan web berbahasa Indonesia.",
+        href: "https://github.com/laravolt/belajar-php",
+      },
+    ],
+  },
+];
+---
+
+<Page
+  title="Sumber belajar"
+  description="Rujukan pilihan untuk belajar Laravel dan PHP."
+>
+  <p class="text-muted-foreground mt-4 text-lg/8">
+    Arsip di situs ini bukan satu-satunya jalan. Berikut rujukan yang kami pakai
+    sendiri ketika perlu jawaban yang mutakhir.
+  </p>
+
+  {
+    sections.map(section => (
+      <section class="mt-12">
+        <h2 class="font-meta text-muted-foreground text-xs">{section.title}</h2>
+        <ul class="mt-2">
+          {section.items.map(item => (
+            <li>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="border-border block border-t py-4"
+              >
+                <span class="text-lg/7 font-medium">
+                  <span class="hl-target">{item.title}</span>
+                </span>
+                <span class="text-muted-foreground mt-1 block text-base/7">
+                  {item.description}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</Page>

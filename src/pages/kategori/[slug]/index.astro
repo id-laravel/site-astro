@@ -1,0 +1,68 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import PostIndex from "@/components/PostIndex.astro";
+import IndexFilters from "@/components/IndexFilters.astro";
+import { categoriesWithCounts, getPosts } from "@/lib/posts";
+import config from "@/config";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return categoriesWithCounts(posts).map(category => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const all = await getPosts();
+const posts = all.filter(post => post.data.tags.includes(category.slug));
+const categories = categoriesWithCounts(all);
+---
+
+<Layout
+  title={`${category.name} | ${config.site.title}`}
+  description={category.description}
+>
+  <Header />
+  <main
+    id="main-content"
+    class="app-layout pt-8 pb-12 sm:pt-10"
+    data-pagefind-ignore
+  >
+    <nav aria-label="Jejak" class="font-meta text-muted-foreground text-xs">
+      <a href="/" class="underline underline-offset-4">Semua catatan</a>
+      <span class="mx-2" aria-hidden="true">/</span>
+      <span class="text-foreground">{category.name}</span>
+    </nav>
+
+    <div
+      class="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1"
+    >
+      <h1 class="text-2xl/8 font-semibold tracking-[-0.01em]">
+        {category.name}
+      </h1>
+      <p class="font-meta text-muted-foreground text-xs">
+        {posts.length} catatan
+      </p>
+    </div>
+    <p class="text-muted-foreground mt-2 max-w-2xl text-base/7">
+      {category.description}
+    </p>
+
+    <div class="mt-5">
+      <IndexFilters
+        categories={categories}
+        total={all.length}
+        currentSlug={category.slug}
+        search={false}
+      />
+    </div>
+
+    <div class="mt-6">
+      <PostIndex posts={posts} />
+    </div>
+  </main>
+  <Footer />
+</Layout>

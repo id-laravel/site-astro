@@ -1,0 +1,24 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import config from "@/config";
+
+type Props = {
+  title: string;
+  description: string;
+  heading?: string;
+  noindex?: boolean;
+};
+const { title, description, heading = title, noindex = false } = Astro.props;
+---
+
+<Layout title={`${title} | ${config.site.title}`} description={description}>
+  {noindex && <meta slot="head" name="robots" content="noindex" />}
+  <Header />
+  <main id="main-content" class="app-layout py-12 sm:py-16">
+    <h1 class="text-3xl/10 font-semibold tracking-[-0.01em]">{heading}</h1>
+    <div class="max-w-2xl"><slot /></div>
+  </main>
+  <Footer />
+</Layout>

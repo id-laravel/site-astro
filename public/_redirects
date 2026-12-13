@@ -1,0 +1,9 @@
+/arsip / 301
+/arsip/ / 301
+/about /tentang/ 301
+/about/ /tentang/ 301
+/contact /kontak/ 301
+/contact/ /kontak/ 301
+/blog/feed.atom /rss.xml 301
+/feed.atom /rss.xml 301
+/post/categories/* / 301

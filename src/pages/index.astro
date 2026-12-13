@@ -1,0 +1,87 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import PostIndex from "@/components/PostIndex.astro";
+import IndexFilters from "@/components/IndexFilters.astro";
+import { categoriesWithCounts, dayKey, getPosts } from "@/lib/posts";
+import { site } from "@/lib/site";
+
+const posts = await getPosts();
+const categories = categoriesWithCounts(posts);
+const newest = dayKey(posts[0].data.pubDatetime).slice(0, 4);
+---
+
+<Layout>
+  <Header />
+  <main
+    id="main-content"
+    class="app-layout pt-8 pb-12 sm:pt-10"
+    data-pagefind-ignore
+  >
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+      <h1 class="text-2xl/8 font-semibold tracking-[-0.01em] text-balance">
+        Catatan Laravel berbahasa Indonesia
+      </h1>
+      <p
+        data-index-count
+        aria-live="polite"
+        class="font-meta text-muted-foreground text-xs"
+      >
+        {posts.length} catatan, {site.since}&ndash;{newest}
+      </p>
+    </div>
+
+    <div class="mt-5">
+      <IndexFilters categories={categories} total={posts.length} />
+    </div>
+
+    <div class="mt-6">
+      <PostIndex posts={posts} />
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  function normalize(text: string): string {
+    return text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  }
+
+  // The search box only makes sense with JavaScript, so it ships hidden.
+  for (const wrap of document.querySelectorAll<HTMLElement>(
+    "[data-index-search-wrap]"
+  ))
+    wrap.hidden = false;
+
+  const input = document.querySelector<HTMLInputElement>("[data-index-search]");
+  const index = document.querySelector<HTMLElement>("[data-index]");
+  const count = document.querySelector<HTMLElement>("[data-index-count]");
+  const original = count?.textContent ?? "";
+
+  input?.addEventListener("input", () => {
+    if (!index) return;
+    const tokens = normalize(input.value).split(/\s+/).filter(Boolean);
+    let visible = 0;
+
+    for (const row of index.querySelectorAll<HTMLElement>("[data-row]")) {
+      const haystack = normalize(row.dataset.search ?? "");
+      const match = tokens.every(token => haystack.includes(token));
+      row.hidden = !match;
+      if (match) visible += 1;
+    }
+
+    for (const year of index.querySelectorAll<HTMLElement>("[data-year]")) {
+      const shown = year.querySelectorAll("[data-row]:not([hidden])").length;
+      year.hidden = shown === 0;
+      const label = year.querySelector<HTMLElement>("[data-year-count]");
+      if (label) label.textContent = `${shown} catatan`;
+    }
+
+    index.querySelector<HTMLElement>("[data-index-empty]")!.hidden =
+      visible > 0;
+    if (count)
+      count.textContent =
+        tokens.length > 0 ? `${visible} catatan cocok` : original;
+  });
+</script>

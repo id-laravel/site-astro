@@ -1,0 +1,35 @@
+---
+import Page from "@/components/Page.astro";
+import { site } from "@/lib/site";
+---
+
+<!--
+  Placeholder for the interview series. The section ships empty on purpose:
+  publishing invented people as real practitioners would misrepresent the community.
+-->
+<Page
+  title="Cerita developer"
+  description="Wawancara dengan developer Indonesia yang membangun dengan Laravel."
+  noindex
+>
+  <p class="text-muted-foreground mt-4 text-lg/8">
+    Wawancara dengan developer Indonesia yang membangun sesuatu dengan Laravel:
+    bagaimana mereka mulai, keputusan teknis yang diambil, dan pelajaran yang
+    didapat di jalan.
+  </p>
+  <section class="border-foreground mt-12 border-y-2 py-6">
+    <h2 class="text-xl/7 font-semibold">Rubrik ini sedang kami siapkan</h2>
+    <p class="text-muted-foreground mt-2 text-base/7">
+      Belum ada wawancara yang terbit. Kalau Anda punya cerita, atau ingin
+      merekomendasikan seseorang, kami senang mendengarnya.
+    </p>
+    <p class="font-meta mt-4 text-sm">
+      <a
+        href={`mailto:${site.email}?subject=Usulan%20Cerita%20Developer`}
+        class="inline-flex min-h-11 items-center font-semibold"
+      >
+        <span class="hl-target">Usulkan cerita</span>
+      </a>
+    </p>
+  </section>
+</Page>

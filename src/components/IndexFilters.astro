@@ -1,0 +1,62 @@
+---
+type Props = {
+  categories: { slug: string; name: string; count: number }[];
+  total: number;
+  currentSlug?: string;
+  search?: boolean;
+};
+const { categories, total, currentSlug, search = true } = Astro.props;
+
+const chip =
+  "group font-meta border-foreground/60 hover:bg-hl hover:text-foreground aria-[current=page]:bg-hl aria-[current=page]:border-foreground inline-flex min-h-11 shrink-0 items-center gap-2 border px-3 text-xs sm:min-h-9";
+---
+
+<div class="space-y-4">
+  {
+    search && (
+      <label class="block" data-index-search-wrap hidden>
+        <span class="sr-only">Cari judul catatan</span>
+        <input
+          type="search"
+          data-index-search
+          autocomplete="off"
+          placeholder="cari judul, misalnya: eloquent"
+          class="border-foreground font-meta placeholder:text-muted-foreground block min-h-11 w-full border-0 border-b-2 bg-transparent px-0 text-base focus:border-b-4 focus:outline-none sm:text-sm"
+        />
+      </label>
+    )
+  }
+  <nav aria-label="Kategori">
+    <ul
+      class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+    >
+      <li>
+        <a
+          href="/"
+          aria-current={currentSlug ? undefined : "page"}
+          class={chip}
+        >
+          Semua <span class="opacity-80 group-aria-[current=page]:opacity-100"
+            >{total}</span
+          >
+        </a>
+      </li>
+      {
+        categories.map(category => (
+          <li>
+            <a
+              href={`/kategori/${category.slug}/`}
+              aria-current={currentSlug === category.slug ? "page" : undefined}
+              class={chip}
+            >
+              {category.name}{" "}
+              <span class="opacity-80 group-aria-[current=page]:opacity-100">
+                {category.count}
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>
