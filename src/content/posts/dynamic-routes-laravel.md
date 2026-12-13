@@ -1,6 +1,6 @@
 ---
 title: "Membuat Dynamic Routes di Laravel"
-author: "uyab"
+author: "Bayu Hendra Winata"
 pubDatetime: 2023-03-07T12:00:00+07:00
 description: "Cara mendaftarkan route API secara dinamis dari data di database, dengan beberapa pendekatan beserta kodenya."
 tags: ["php", "laravel"]

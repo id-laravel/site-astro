@@ -1,6 +1,6 @@
 ---
 title: "Cara Memanggil Method Eloquent first() Agar Tidak Terkena Null Pointer Exception"
-author: "uyab"
+author: "Bayu Hendra Winata"
 pubDatetime: 2023-03-08T12:00:00+07:00
 description: "Method first() pada Eloquent bisa mengembalikan null. Cara memanggilnya dengan aman agar tidak terkena null pointer exception."
 tags: ["php", "laravel"]
