@@ -31,9 +31,9 @@ tags: ["laravel"]
 
 `tags` memakai slug kategori dari `src/lib/categories.ts`. Jam `12:00+07:00` sengaja dipakai agar tanggal yang tampil sama di zona waktu mana pun. Jika artikel lebih baru dari Laravel 10, tambahkan era barunya di `src/lib/era.ts`.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers Builds, aset statis)
 
-Build command `npm run build`, output directory `dist`. Versi Node dibaca dari `.node-version`. Redirect URL lama ada di `public/_redirects`.
+Hubungkan repo di Cloudflare (Workers & Pages > Create > Import a repository). Nama proyek harus `site-astro` (sama dengan `name` di `wrangler.jsonc`). Build command `npm run build`, deploy command `npx wrangler deploy`; `wrangler.jsonc` menunjuk aset ke `dist/`. Versi Node dibaca dari `.node-version` (22). Redirect URL lama ada di `public/_redirects`, header cache di `public/_headers`.
 
 ## Lisensi
 
