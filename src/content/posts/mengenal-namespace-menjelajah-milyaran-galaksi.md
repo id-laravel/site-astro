@@ -11,6 +11,7 @@ tags: ["dasar"]
 Jika Anda pernah belajar Java atau C#, maka namespace bukan merupakan hal baru. Tapi jika Anda seorang programmer fanatik PHP (saking fanatiknya tidak tertarik belajar bahasa pemrograman yang lain) maka [namespace](http://), yang baru muncul di [PHP versi 5.3](http://), merupakan mainan baru. Dan sebagaimana layaknya mainan baru, kita pasti penasaran apa sih yang bisa dilakukan mainan baru bernama namespace ini. So, mari kita jelajahi satu persatu.
 
 ### Apa Itu Namespace?
+
 Apakah Anda pernah mengalami tidak bisa membuat sebuah `class` hanya karena namanya sudah dipakai di tempat lain? Apakah Anda pernah menulis kode seperti di bawah ini hanya untuk memastikan bahwa nama `function` yang Anda buat tidak bentrok dengan `function` di tempat lain?
 
     if ( ! function_exists('format_price'))
@@ -28,11 +29,12 @@ Atau Anda pernah menemukan nama class yang sangat panjang dan kelihatan seperti 
         ...
     }
 
-Jika Anda pernah mengalami salah satu kejadian di atas, maka Anda patut bersyukur sekarang karena bahasa yang kita cintai ini akhirnya mengijinkan kita untuk menjadi programmer yang lebih berkelas. Dengan namespace, Anda tidak perlu takut `class` yang Anda buat bentrok dengan `class` yang lain. Dengan namespace, Anda tidak perlu takut `function` yang Anda buat memiliki nama yang sama dengan `function` yang lain. Dengan namespace, Anda bisa memberi nama `class` dengan lebih singkat dan jelas, tidak perlu lagi menambahkan prefix **Embel_embel_ga_penting_** yang seperti jemuran. Dengan namespace, Anda bisa mengorganisis kode dengan lebih rapi dan terstruktur, sehingga lebih mudah di-*maintenance*.
+Jika Anda pernah mengalami salah satu kejadian di atas, maka Anda patut bersyukur sekarang karena bahasa yang kita cintai ini akhirnya mengijinkan kita untuk menjadi programmer yang lebih berkelas. Dengan namespace, Anda tidak perlu takut `class` yang Anda buat bentrok dengan `class` yang lain. Dengan namespace, Anda tidak perlu takut `function` yang Anda buat memiliki nama yang sama dengan `function` yang lain. Dengan namespace, Anda bisa memberi nama `class` dengan lebih singkat dan jelas, tidak perlu lagi menambahkan prefix **Embel_embel_ga_penting_** yang seperti jemuran. Dengan namespace, Anda bisa mengorganisis kode dengan lebih rapi dan terstruktur, sehingga lebih mudah di-_maintenance_.
 
 Cara kerja namespace mirip dengan cara kerja folder dan file. Dalam satu folder kita tidak bisa membuat 2 buah file dengan nama yang sama. Tetapi hal tersebut bisa dilakukan jika foldernya berbeda. Misal Anda mempunyai folder C:\Users\tono dan C:\Users\guest, maka di masing-masing folder tersebut Anda bisa membuat file dengan nama yang sama, misalnya suratcinta.txt. Selanjutnya Anda bisa merefer kedua file tersebut dengan C:\Users\tono\suratcinta.txt dan C:\Users\guest\suratcinta.txt. Jika tidak percaya silakan dicoba sendiri :) Namespace menjadi semacam pembungkus (encapsulation) untuk kode-kode di dalamnya, sehingga masing-masing kode memiliki identifier yang unik.
 
 ### Bagaimana Membuat Namespace?
+
 Untuk mempelajari bagaimana membuat namespace, mari kita praktekkan dengan contoh sederhana. Buat beberapa file php dengan struktur seperti berikut:
 
     Australia
@@ -215,6 +217,7 @@ Selanjutnya kita perlu instansiasi `class Person` tersebut, tambahkan kode berik
 Coba lihat hasilnya di browser. Selamat, Anda sudah berhasil berbicara dalam 4 bahasa: Indonesia, Australia, zombie, dan alien ;)
 
 ### Bonus
+
 Buat sebuah file dengan nama anotherUniverse.php di folder yang sama dengan index.php, lalu pindahkan deklarasi class Person yang ada di index.php ke file tersebut.
 
     <?php
@@ -229,7 +232,7 @@ Buat sebuah file dengan nama anotherUniverse.php di folder yang sama dengan inde
         }
     }
 
-Lalu edit index.php agar meng-*include* file tersebut:
+Lalu edit index.php agar meng-_include_ file tersebut:
 
     <?php
 

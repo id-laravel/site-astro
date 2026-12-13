@@ -8,8 +8,6 @@ tags: ["laravel"]
 
 > Ini adalah tulisan kedua tentang CRUD di Laravel memakai jExcel. Jika Anda belum membaca [bagian pertama](/post/laravel-crud-memakai-jexcel/), saya sarankan untuk membacanya terlebih dahulu.
 
-
-
 ## Pendahuluan
 
 Sedikit review dari bagian pertama, kita sudah berhasil melakukan 3 dari 5 hal berikut:
@@ -18,12 +16,12 @@ Sedikit review dari bagian pertama, kita sudah berhasil melakukan 3 dari 5 hal b
 2. Input bulk data ✅
 3. Validasi ✅
 4. Edit data
-5. Hapus data 
+5. Hapus data
 
-Untuk edit dan hapus data, kita akan mencoba melakukannya sebagaimana cara kerja excel atau spreadsheet lainnya: 
+Untuk edit dan hapus data, kita akan mencoba melakukannya sebagaimana cara kerja excel atau spreadsheet lainnya:
 
 1. Apa yang ada di spreadsheet harus sama dengan apa yang disimpan di database.
-2. Edit data dilakukan dengan langsung mengedit isi cell. 
+2. Edit data dilakukan dengan langsung mengedit isi cell.
 3. Hapus data dilakukan dengan menghapus row.
 4. Proses penyimpanan dilakukan dengan menekan sebuah tombol **"Simpan"**.
 
@@ -31,7 +29,7 @@ Pada umumnya, proses CRUD membutuhkan beberapa halaman: index, form create, form
 
 ## Menampilkan Data Yang Sudah Diinput
 
-Perubahan pertama yang perlu dilakukan adalah menampilkan data yang sudah diinput ke database. Sebelumnya kita sudah membuat halaman index, yang diperlukan hanya memindahkan beberapa *logic* untuk menampilkan data.
+Perubahan pertama yang perlu dilakukan adalah menampilkan data yang sudah diinput ke database. Sebelumnya kita sudah membuat halaman index, yang diperlukan hanya memindahkan beberapa _logic_ untuk menampilkan data.
 
 Pindahkan kode untuk query data:
 
@@ -64,7 +62,7 @@ $('#spreadsheet').jexcel('insertRow', 10, 0);
 
 ```
 
-Sampai disini kita berhasil menyimpan *state* dari spreadsheet ketika ada perubahan namun validasi gagal. Tapi ada beberapa masalah dengan implementasi kita sejauh ini.
+Sampai disini kita berhasil menyimpan _state_ dari spreadsheet ketika ada perubahan namun validasi gagal. Tapi ada beberapa masalah dengan implementasi kita sejauh ini.
 
 ### Masalah: Spreadsheet Tidak Bisa Disimpan
 
@@ -118,7 +116,7 @@ Sesuai penjelasan sebelumnya, umumnya proses CRUD menggunakan spreadsheet dilaku
 
 ### Tambah Kolom ID Sebagai Identifier
 
-Kita memerlukan sebuah identifier untuk membedakan mana kolom baru dan mana kolom lama. Untuk ini, kita bisa memakai *primary key* dari tabel mobil, yaitu kolom `id`.
+Kita memerlukan sebuah identifier untuk membedakan mana kolom baru dan mana kolom lama. Untuk ini, kita bisa memakai _primary key_ dari tabel mobil, yaitu kolom `id`.
 
 Modifikasi method `MobilController@store`:
 
@@ -130,10 +128,10 @@ Lalu tampilkan kolom id tersebut di jExcel sebagai kolom pertama:
 
 ```javascript
 columns: [
-  {type: 'text', readOnly: true, title: 'ID'},
-  {type: 'text', title: 'Mobil', width: 200},
-  {type: 'numeric', title: 'Harga', width: 300, mask: 'Rp#.##', decimal: ','},
-]
+  { type: "text", readOnly: true, title: "ID" },
+  { type: "text", title: "Mobil", width: 200 },
+  { type: "numeric", title: "Harga", width: 300, mask: "Rp#.##", decimal: "," },
+];
 ```
 
 Terakhir, kita perlu sesuaikan juga fungsi `prepareForValidation` karena index dari jExcel berubah:
@@ -147,8 +145,6 @@ foreach ($data as $row) {
   ];
 }
 ```
-
-
 
 Anda bisa mencoba menambah row baru atau menghapus salah satu row. Sekarang kita bisa membedakan mana data lama dan mana data baru. Selanjutnya tinggal diproses di controller.
 
@@ -201,7 +197,7 @@ Berdasar data `id` di atas, kita bisa melakukan 3 hal sekaligus:
 2. Update semua record yang id tidak kosong
 3. Simpan sebagai record baru untuk row yang `id` nya kosong
 
-Tidak ada yang aneh seharusnya, sekedar *looping* biasa dengan sedikit *if else*:
+Tidak ada yang aneh seharusnya, sekedar _looping_ biasa dengan sedikit _if else_:
 
 ###### app/Http/Controllers/MobilController.php
 
@@ -209,7 +205,7 @@ Tidak ada yang aneh seharusnya, sekedar *looping* biasa dengan sedikit *if else*
 use Illuminate\Support\Facades\DB;
 
 ...
-  
+
 public function store(Store $request)
 {
   $data = $request->get('data');
@@ -240,7 +236,7 @@ public function store(Store $request)
 
 ### Masalah: Data Tidak Terurut
 
-Kita sudah berhasil menampilkan, menambah, mengedit, dan menghapus data dalam satu tampilan layaknya *spreadsheet* pada umumnya. Yang menjadi masalah sekarang adalah, data yang kita tambahkan dengan insert row baru urutannya berubah setelah disimpan.
+Kita sudah berhasil menampilkan, menambah, mengedit, dan menghapus data dalam satu tampilan layaknya _spreadsheet_ pada umumnya. Yang menjadi masalah sekarang adalah, data yang kita tambahkan dengan insert row baru urutannya berubah setelah disimpan.
 
 #### Sebelum Disimpan
 
@@ -331,7 +327,7 @@ Langkah terakhir, kita tambahkan kolom `posisi` ke dalam `$fillable`:
 protected $fillable = ['nama', 'harga', 'posisi'];
 ```
 
-Selesai. Kita tidak perlu mengubah apapun di controller karena kita menyimpan data dengan cara [*mass assignment*](https://laravel.com/docs/master/eloquent#mass-assignment). Data yang kita *passing* sebagai parameter, selama sudah kita definisikan di *$fillable*, otomatis akan tersimpan di database.
+Selesai. Kita tidak perlu mengubah apapun di controller karena kita menyimpan data dengan cara [_mass assignment_](https://laravel.com/docs/master/eloquent#mass-assignment). Data yang kita _passing_ sebagai parameter, selama sudah kita definisikan di _$fillable_, otomatis akan tersimpan di database.
 
 ## Penutup
 
@@ -343,4 +339,4 @@ Selamat, kita sudah berhasil menyelesaikan 5 target awal untuk melakuan CRUD den
 4. Edit data ✅
 5. Hapus data ✅
 
-Apa yang dibahas dalam 2 bagian tulisan ini masih sangat sederhana. Ada beberapa eksplorasi yang bisa dilakukan kedepannya, antara lain bagaimana menghilangkan tombol **"Simpan"** dan menggantinya dengan mekanisme *auto save* seperti pada Google Spreadsheet. Mungkin akan kita bahas pada bagian ketiga tulisan ini, semoga 😇.
+Apa yang dibahas dalam 2 bagian tulisan ini masih sangat sederhana. Ada beberapa eksplorasi yang bisa dilakukan kedepannya, antara lain bagaimana menghilangkan tombol **"Simpan"** dan menggantinya dengan mekanisme _auto save_ seperti pada Google Spreadsheet. Mungkin akan kita bahas pada bagian ketiga tulisan ini, semoga 😇.

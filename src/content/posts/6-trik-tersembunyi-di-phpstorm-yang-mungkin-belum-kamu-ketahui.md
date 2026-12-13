@@ -17,51 +17,57 @@ Salah satu aplikasi code editor yang dinilai penulis mempunyai fitur yang sangat
 </p>
 
 ### 1. Bookmark line
+
 Kadang kita sering mengedit file yang panjang dan perlu melakukan scroll kebawah dan keatas untuk pindah line, setelah itu pun kita harus melihat lagi kodingan yang mau kita edit dan itu menurut penulis akan sangat merepotkan.
 
 Bookmark ini berguna untuk menandai line mana dan file mana yang akan kita buka dalam waktu dekat setelah kita membuka file lain. Berikut langkah-langkahnya :
 
-a. Tekan __CTRL + F11__ kemudian pilih nomor atau huruf untuk penamaan bookmarknya.
+a. Tekan **CTRL + F11** kemudian pilih nomor atau huruf untuk penamaan bookmarknya.
 <p align="center">
   <img src="/uploads/6-trik-tersembunyi-di-phpstorm-yang-mungkin-belum-kamu-ketahui/image7.png">
 </p>
 
-b. Tampilan setelah ditandai / bookmark akan menjadi seperti di bawah ini. Untuk menuju line yang akan dituju dengan cara __CTRL + nomor/huruf__ yang dipilih, misalnya kalau digambar ini maka __CTRL + 1__.
+b. Tampilan setelah ditandai / bookmark akan menjadi seperti di bawah ini. Untuk menuju line yang akan dituju dengan cara **CTRL + nomor/huruf** yang dipilih, misalnya kalau digambar ini maka **CTRL + 1**.
 <p align="center">
   <img src="/uploads/6-trik-tersembunyi-di-phpstorm-yang-mungkin-belum-kamu-ketahui/image8.png">
 </p>
 
 ### 2. Melihat isi dan tipe parameter dalam method
-Ketika kita berurusan dengan method, seringkali kita lupa parameter tersebut isinya apa aja dan beserta tipe yang diterima apa aja. Di PHPStorm anda dapat menggunakan __CTRL + P__ di dalam kurung method.
+
+Ketika kita berurusan dengan method, seringkali kita lupa parameter tersebut isinya apa aja dan beserta tipe yang diterima apa aja. Di PHPStorm anda dapat menggunakan **CTRL + P** di dalam kurung method.
 <p align="center">
   <img src="/uploads/6-trik-tersembunyi-di-phpstorm-yang-mungkin-belum-kamu-ketahui/image5.png">
 </p>
 
 ### 3. Memilih kata yang sama
-Ada kalanya kita ingin mengubah kata yang banyak sekaligus, dengan memilih satu persatu katanya tentunya akan sangat merepotkan proses development. PHPStorm mempunyai sebuah fitur untuk memilih kata sekaligus dengan menggunakan shortcut __ALT + J__.
+
+Ada kalanya kita ingin mengubah kata yang banyak sekaligus, dengan memilih satu persatu katanya tentunya akan sangat merepotkan proses development. PHPStorm mempunyai sebuah fitur untuk memilih kata sekaligus dengan menggunakan shortcut **ALT + J**.
 <p align="center">
   <img src="/uploads/6-trik-tersembunyi-di-phpstorm-yang-mungkin-belum-kamu-ketahui/image1.png">
 </p>
 
 ### 4. Melihat history clipboard
-Fitur history clipboard ini berguna ketika kita ingin melihat list copy paste apa yang pernah kita lakukan. Cara penggunaannya adalah dengan menggunakan __CTRL + SHIFT + V__.
+
+Fitur history clipboard ini berguna ketika kita ingin melihat list copy paste apa yang pernah kita lakukan. Cara penggunaannya adalah dengan menggunakan **CTRL + SHIFT + V**.
 <p align="center">
   <img src="/uploads/6-trik-tersembunyi-di-phpstorm-yang-mungkin-belum-kamu-ketahui/image3.png">
 </p>
 
 ### 5. Mengubah if else ke switch case
+
 Tentu kita seringkali melihat kodingan yang hanya menggunakan satu variabel dan pembanding yang sama seperti dibawah ini. Kodingan ini tidak salah tapi alangkah baiknya kode di bawah ini menggunakan switch case.
 <p align="center">
   <img src="/uploads/6-trik-tersembunyi-di-phpstorm-yang-mungkin-belum-kamu-ketahui/image2.png">
 </p>
 
-Nah cara mengubah dari if else ke switch case dengan cepat adalah dengan meletakkan kursor kita kemudian klik tanda panah ke bawah di samping icon lampu dan memilih __Replace ‘if’ with ‘switch’__.
+Nah cara mengubah dari if else ke switch case dengan cepat adalah dengan meletakkan kursor kita kemudian klik tanda panah ke bawah di samping icon lampu dan memilih **Replace ‘if’ with ‘switch’**.
 <p align="center">
   <img src="/uploads/6-trik-tersembunyi-di-phpstorm-yang-mungkin-belum-kamu-ketahui/image6.png">
 </p>
 
 ### 6. Refactoring variable
-Ketika kita ingin mengubah suatu variabel tentu kita akan repot jika mengganti satu persatu, maka dengan menggunakan shortcut __SHIFT + F6__ kita dapat langsung mengedit semua variabel tersebut.
+
+Ketika kita ingin mengubah suatu variabel tentu kita akan repot jika mengganti satu persatu, maka dengan menggunakan shortcut **SHIFT + F6** kita dapat langsung mengedit semua variabel tersebut.
 <p align="center">
   <img src="/uploads/6-trik-tersembunyi-di-phpstorm-yang-mungkin-belum-kamu-ketahui/image9.gif">
 </p>

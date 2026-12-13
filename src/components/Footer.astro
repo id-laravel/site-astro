@@ -5,8 +5,7 @@ import { site, trademark } from "@/lib/site";
 type Props = { noMarginTop?: boolean } & HTMLAttributes<"footer">;
 const { noMarginTop = false, class: className, ...attrs } = Astro.props;
 
-const link =
-  "inline-flex min-h-11 items-center underline underline-offset-4 sm:min-h-9";
+const link = "inline-flex min-h-11 items-center underline underline-offset-4";
 ---
 
 <footer

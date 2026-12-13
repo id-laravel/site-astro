@@ -26,10 +26,9 @@ Atau bisa saja ada orang iseng, _hacker_, yang penasaran, lalu membuat sebuah _p
     // http://myapplication.com/user?id=2
     // http://myapplication.com/user?id=...
     // http://myapplication.com/user?id=999
-    // http://myapplication.com/user?id=1000    
+    // http://myapplication.com/user?id=1000
 
 Dengan _script_ sederhana, _Hacker_ ini bisa mendapatkan semua data-data User hanya dalam waktu singkat saja.
-
 
 ## Problem 2: Primary Key Conflict dan Scalabillity
 
@@ -44,10 +43,10 @@ Dalam kasus lain, aplikasi yang memiliki jumlah transaksi yang sangat banyak, ma
 ## Solusi: Apa itu UUID (Universally Unique Identifier) ?
 
 Dari [Wikipedia](https://en.wikipedia.org/wiki/Universally_unique_identifier):
-    
+
 > The intent of UUIDs is to enable distributed systems to uniquely identify information without significant central coordination. In this context the word unique should be taken to mean "practically unique" rather than "guaranteed unique". Since the identifiers have a finite size, it is possible for two differing items to share the same identifier. The identifier size and generation process need to be selected so as to make this sufficiently improbable in practice. Anyone can create a UUID and use it to identify something with reasonable confidence that the same identifier will never be unintentionally created by anyone to identify something else. Information labeled with UUIDs can therefore be later combined into a single database without needing to resolve identifier (ID) conflicts.
 
-Gampangnya, UUID adalah kumpulan 32 karakter (_String_) yang dibuat secara acak (_random_) dengan teknik khusus yang dijamin unik untuk setiap data.  Dalam waktu 1 detik pun, jika di-_generate_ 1000 UUID, kecil kemungkinan ada UUID yang sama. Sehingga lebih cocok untuk digunakan sebagai _Primary Key_.
+Gampangnya, UUID adalah kumpulan 32 karakter (_String_) yang dibuat secara acak (_random_) dengan teknik khusus yang dijamin unik untuk setiap data. Dalam waktu 1 detik pun, jika di-_generate_ 1000 UUID, kecil kemungkinan ada UUID yang sama. Sehingga lebih cocok untuk digunakan sebagai _Primary Key_.
 
 Contoh UUID (tanpa strip):
 
@@ -57,28 +56,28 @@ Contoh UUID (tanpa strip):
 
 UUID tersebut tentu saja sulit ditebak oleh pengguna karena tidak mempunyai pola khusus. Jika ada _hacker_ yang ingin menggunakan program _looping_ untuk mendapatkan seluruh data User, maka dia perlu membuat banyak kombinasi 32 karakter tersebut, tentu tidak mudah dan membutuhkan waktu lama.
 
-
 ## Library UUID Generator untuk PHP / Laravel
-Jika kita _search_ _Composer Package_ di [Packagist](https://packagist.org/search/?q=uuid ) _library_ yang populer digunakan untuk membuat UUID ini adalah [ramsey/uuid](https://packagist.org/packages/ramsey/uuid) / _website:_ [RAMSEY/UUID](https://benramsey.com/projects/ramsey-uuid/) / _source:_ [GitHub](https://github.com/ramsey/uuid).
+
+Jika kita _search_ _Composer Package_ di [Packagist](https://packagist.org/search/?q=uuid) _library_ yang populer digunakan untuk membuat UUID ini adalah [ramsey/uuid](https://packagist.org/packages/ramsey/uuid) / _website:_ [RAMSEY/UUID](https://benramsey.com/projects/ramsey-uuid/) / _source:_ [GitHub](https://github.com/ramsey/uuid).
 
 Tambahkan _package_ ini di _composer.json_ dengan perintah:
-    
+
     composer require ramsey/uuid
 
 Kemudian untuk menggunakannya, dapat menggunakan contoh seperti yang ada di dokumentasi _library_ ini:
 
     require 'vendor/autoload.php';
- 
+
     use Ramsey\Uuid\Uuid;
- 
+
     // Generate a version 1 (time-based) UUID object
     $uuid1 = Uuid::uuid1();
     echo $uuid1->toString() . "\n"; // e4eaaaf2-d142-11e1-b3e4-080027620cdd
- 
+
     // Generate a version 3 (name-based and hashed with MD5) UUID object
     $uuid3 = Uuid::uuid3(Uuid::NAMESPACE_DNS, 'php.net');
     echo $uuid3->toString() . "\n"; // 11a38b9a-b3da-360f-9353-a5a725514269
- 
+
     // Generate a version 4 (random) UUID object
     $uuid4 = Uuid::uuid4();
     echo $uuid4->toString() . "\n"; // 25769c6c-d34d-4bfe-ba98-e0ee856f3e7a
@@ -86,19 +85,17 @@ Kemudian untuk menggunakannya, dapat menggunakan contoh seperti yang ada di doku
     // Generate a version 5 (name-based and hashed with SHA1) UUID object
     $uuid5 = Uuid::uuid5(Uuid::NAMESPACE_DNS, 'php.net');
     echo $uuid5->toString() . "\n"; // c4a760a8-dbcf-5254-a0d9-6a4474bd1b62
- 
-UUID yang dibuat ada beberapa jenis versi (versi 1 s/d 5), masing-masing mempunyai kebutuhan sendiri-sendiri. Saya biasanya menggunakan versi 4.
 
+UUID yang dibuat ada beberapa jenis versi (versi 1 s/d 5), masing-masing mempunyai kebutuhan sendiri-sendiri. Saya biasanya menggunakan versi 4.
 
 ### Tipe Data Database
 
 Karena kita menggunakan UUID _string_ sebagai _Primary Key_, maka tipe data _field_ yang dibuat tidak bisa _Integer_, namun harus _Variable Character (VARCHAR)_, dengan panjang 32 karakter maksimum. Di Laravel, untuk _Migration_ dan _Schema Builder_ juga harus disesuaikan:
 
-    Schema::create('users', function(Blueprint $table) 
+    Schema::create('users', function(Blueprint $table)
     {
         $table->string('id', 32)->primary();
     });
-
 
 ### Eloquent ORM
 
@@ -132,7 +129,6 @@ Kemudian kita bisa menggunakan UUID ini pada saat `Create/Update` data seperti b
             $user->save();
         }
     }
-
 
 ### Efek Samping
 

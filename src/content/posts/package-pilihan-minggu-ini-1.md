@@ -9,9 +9,10 @@ tags: ["package"]
 > Tema minggu ini adalah package yang digunakan unuk mempercepat workflow pengembangan aplikasi. Package yang disebutkan di bawah ini, meskipun tidak secara langsung menambah fitur aplikasi, tetapi berguna bagi developer selama masa pengembangan.
 
 ## Laravel Debugbar
+
 Ingin tahu query yang dihasilkan oleh Eloquent dan berapa lama waktunya?
 
-Ingin tahu berapa penggunaan memory dari suatu *request*?
+Ingin tahu berapa penggunaan memory dari suatu _request_?
 
 Ingin ada fitur layaknya `console.log` di Javascipt untuk memudahkan debugging?
 

@@ -131,7 +131,7 @@ Selain dapat diregistrasikan secara global dan disematkan pada _Routes_, Middlew
             $this->middleware('log-middleware', ['only' => ['foo', 'bar']]); //selected method
             $this->middleware('subscribe-middleware', ['except' => ['baz']]) ; //exclude method
         }
-    }  
+    }
 
 ## Lebih Lanjut Tentang Middleware
 

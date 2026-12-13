@@ -17,6 +17,7 @@ Ga lucu kan...
 Untuk mengatasinya, ada beberapa alternatif cara yang bisa dilakukan, tergantung seberapa geeks Anda.
 
 ### Cara 1: Anda Punya Server Sendiri
+
 Jika Anda seorang sysadmin, atau mempunyai server sendiri, maka menghilangkan **/public** merupakan perkara mudah. Edit saja file `httpd.conf` (atau sejenisnya) sehingga document root merujuk ke folder `laravel/public`.
 
     <VirtualHost *:80>
@@ -26,6 +27,7 @@ Jika Anda seorang sysadmin, atau mempunyai server sendiri, maka menghilangkan **
     </VirtualHost>
 
 ### Cara 2: Anda Hanya Memiliki CPanel
+
 Jika Anda tidak cukup beruntung untuk bisa mengakses server secara langsung dan hanya diberi fasilitas CPanel, maka cara manual berikut ini masih bisa dilakukan.
 
 > Pada dasarnya, entry point dari aplikasi Laravel adalah file `index.php` yang ada di dalam folder **public**. Jika Anda ingin mengakses url aplikasi tanpa **/public** di belakang, maka salah satu cara yang bisa dilakukan adalah memindahkan file `public/index.php` ke document root (biasanya folder public_html atau folder www).
@@ -35,7 +37,6 @@ Jika Anda tidak cukup beruntung untuk bisa mengakses server secara langsung dan 
 Katakanlah Anda memiliki struktur folder seperti berikut ini:
 
 ![image](missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/public-removal/folder-structure-1.png)
-
 
 Selanjutnya, buat sebuah folder baru dengan nama **protected**:
 
@@ -67,14 +68,11 @@ Sampai disini, setup folder sudah selesai, selanjutnya tinggal mengupdate bebera
 
 #### 2.3. Edit protected/bootstrap/paths.php
 
-	'public' => __DIR__.'/../..',
-
+    'public' => __DIR__.'/../..',
 
 Selesai, sekarang Anda bisa mengakses aplikasi tanpa embel-embel **/public** di belakang.
 
 ![image](missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/public-removal/site-no-public.png)
-
-
 
 Credits:
 

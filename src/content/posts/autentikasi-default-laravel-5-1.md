@@ -13,9 +13,11 @@ Jika Anda mengikuti perkembangan Laravel sejak versi 5 keatas, maka fitur autent
 Tapi setelah Laravel 5.1 rilis, ternyata fitur ini dihilangkan, atau lebih tepatnya setengah hilang. File migrasi dan `Controller` untuk autentikasi masih tersedia di `app/Http/Controller/Auth/AuthController.php`, tetapi `route` dan `view` sudah tidak ada. Pada kesempatan kali ini kita akan mencoba "membangkitkan kembali" fitur autentikasi yang hilang tersebut.
 
 ## Migration
+
 Setelah meng-install Laravel dan melakukan konfigurasi database, jalankan perintah `php artisan migrate` untuk membuat tabel-tabel yang diperlukan dalam proses autentikasi.
 
 ## Login
+
 Buka file `app/Http/routes.php` dan tambahkan `routes` untuk melakukan login dan logout:
 
 ```php
@@ -60,11 +62,10 @@ Lalu tambahkan `view` untuk melakukan login di `resources/views/auth/login.blade
 </form>
 ```
 
-Halaman login bisa diakses di `auth/login` dan hasilnya seperti dibawah ini. 
+Halaman login bisa diakses di `auth/login` dan hasilnya seperti dibawah ini.
 ![Form Login Laravel](missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/autentikasi/default-login-form-laravel.png)
 
 Silakan dicoba-coba. Pastinya Anda belum bisa login karena belum mendaftar. Jadi langkah selanjutnya adalah membuat form registrasi.
-
 
 ## Registrasi
 
@@ -138,32 +139,30 @@ Tambahkan juga file `resources/views/auth/password.blade.php`:
 
 ```html
 <form method="POST" action="/password/email">
-    {!! csrf_field() !!}
+  {!! csrf_field() !!}
 
-    <div>
-        Email
-        <input type="email" name="email" value="{{ old('email') }}">
-    </div>
+  <div>
+    Email
+    <input type="email" name="email" value="{{ old('email') }}" />
+  </div>
 
-    <div>
-        <button type="submit">
-            Send Password Reset Link
-        </button>
-    </div>
+  <div>
+    <button type="submit">Send Password Reset Link</button>
+  </div>
 </form>
 ```
 
 Kita juga perlu menambahkan view untuk tampilan emailnya di `resoruces/views/emails/password.blade.php`:
 
-	Click here to reset your password: {{ url('password/reset/'.$token) }}
+    Click here to reset your password: {{ url('password/reset/'.$token) }}
 
-![Lupa Password Laravel](missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/autentikasi/forgot-password.png)	
+![Lupa Password Laravel](missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/autentikasi/forgot-password.png)
 
 Isikan alamat email yang Anda gunakan ketika registrasi. Jika benar, maka aplikasi akan mengirimkan link untuk reset password ke alamat email tersebut.
 
 Karena fitur ini memerlukan pengiriman email, maka Anda harus melakukan konfigurasi email terlebih dahulu. Di aplikasi yang sesungguhnya, Anda akan mempunyai sebuat mail server tersendiri atau memanfaatkan layanan pengirim email seperti [mandrill](https://mandrillapp.com), [mailgun](http://www.mailgun.com/), [ses](https://aws.amazon.com/ses/), dan lain sebagainya.
 
-Jika Anda perhatikan file `config/mail.php` di bagian `driver`, disitu ada beberapa mail driver yang sudah didukung secara default oleh Laravel. Untuk keperluan testing, kita bisa menggunakan driver yang disebutkan terakhir, yaitu `log`. 
+Jika Anda perhatikan file `config/mail.php` di bagian `driver`, disitu ada beberapa mail driver yang sudah didukung secara default oleh Laravel. Untuk keperluan testing, kita bisa menggunakan driver yang disebutkan terakhir, yaitu `log`.
 
 Buka file `.env` di folder instalasi Laravel, lalu ubah bagian `MAIL_DRIVER=mailtrap` menjadi `MAIL_DRIVER=log`. Dengan menggunakan driver `log`, maka semua email yang dikirim oleh aplikasi tidak benar-benar dikirim ke alamat tujuan, melainkan hanya ditulis di file `storage/logs/laravel.log`.
 
@@ -173,7 +172,7 @@ Silakan diisi form reset passwordnya, lalu perhatikan isi file `laravel.log`:
 [2015-08-05 08:10:55] local.DEBUG: Message-ID: <ac54799c65c307f64c41ada1dbb36b32@base.dev>
 Date: Wed, 05 Aug 2015 08:10:55 +0000
 Subject: Your Password Reset Link
-From: 
+From:
 To: uyab.exe@gmail.com
 MIME-Version: 1.0
 Content-Type: text/html; charset=utf-8
@@ -197,26 +196,24 @@ Lalu tambahkan juga file `resources/views/auth/reset.blade.php`:
 
 ```html
 <form method="POST" action="/password/reset">
-    {!! csrf_field() !!}
-    <input type="hidden" name="token" value="{{ $token }}">
+  {!! csrf_field() !!}
+  <input type="hidden" name="token" value="{{ $token }}" />
 
-    <div>
-        <input type="email" name="email" value="{{ old('email') }}">
-    </div>
+  <div>
+    <input type="email" name="email" value="{{ old('email') }}" />
+  </div>
 
-    <div>
-        <input type="password" name="password">
-    </div>
+  <div>
+    <input type="password" name="password" />
+  </div>
 
-    <div>
-        <input type="password" name="password_confirmation">
-    </div>
+  <div>
+    <input type="password" name="password_confirmation" />
+  </div>
 
-    <div>
-        <button type="submit">
-            Reset Password
-        </button>
-    </div>
+  <div>
+    <button type="submit">Reset Password</button>
+  </div>
 </form>
 ```
 

@@ -1,57 +1,88 @@
 ---
 import Layout from "./Layout.astro";
 import config from "@/config";
+import { breadcrumbList, ldJson, originOf, siteNodes } from "@/lib/jsonld";
 
 type Props = {
   title?: string;
+  /** Article title without the site suffix, used as the schema.org headline. */
+  headline?: string;
   description?: string;
   ogImage?: string;
   canonicalURL?: string;
   pubDatetime?: Date;
   modDatetime?: Date | null;
   author?: string;
+  section?: string;
+  keywords?: string[];
+  wordCount?: number;
+  readMinutes?: number;
+  breadcrumbs?: { name: string; url: string }[];
 };
 
 const { site } = config;
 
 const {
   title,
+  headline,
   description,
   ogImage,
-  canonicalURL,
+  canonicalURL = new URL(Astro.url.pathname, Astro.site).href,
   pubDatetime,
   modDatetime,
   author = site.author,
+  section,
+  keywords = [],
+  wordCount,
+  readMinutes,
+  breadcrumbs = [],
 } = Astro.props;
+
+const origin = originOf(Astro.site);
+// Sponsored posts are written by a company, not a person.
+const ORGANIZATION_AUTHORS = new Set(["Domainesia"]);
+
+const article = {
+  "@type": "BlogPosting",
+  "@id": `${canonicalURL}#article`,
+  url: canonicalURL,
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonicalURL },
+  headline: headline ?? title ?? site.title,
+  ...(description && { description }),
+  ...(ogImage && { image: [ogImage] }),
+  ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
+  ...(pubDatetime && {
+    dateModified: (modDatetime ?? pubDatetime).toISOString(),
+  }),
+  author: {
+    "@type": ORGANIZATION_AUTHORS.has(author) ? "Organization" : "Person",
+    name: author,
+  },
+  publisher: { "@id": `${origin}#organization` },
+  isPartOf: { "@id": `${origin}#website` },
+  inLanguage: "id",
+  isAccessibleForFree: true,
+  ...(section && { articleSection: section }),
+  ...(keywords.length > 0 && { keywords: keywords.join(", ") }),
+  ...(wordCount && { wordCount }),
+  ...(readMinutes && { timeRequired: `PT${readMinutes}M` }),
+};
 
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  headline: title ?? site.title,
-  image: ogImage,
-  ...(pubDatetime && { datePublished: pubDatetime.toISOString() }),
-  ...(modDatetime && { dateModified: modDatetime.toISOString() }),
-  author: [
-    {
-      "@type": "Person",
-      name: author,
-      ...(site.profile && { url: site.profile }),
-    },
+  "@graph": [
+    ...siteNodes(origin),
+    article,
+    ...(breadcrumbs.length > 0 ? [breadcrumbList(breadcrumbs)] : []),
   ],
 };
-
-// JSON.stringify leaves `<` alone, so a title containing `</script>` would
-// end the ld+json block early. `\u003c` reads back as `<` for JSON parsers.
-const structuredDataJson = JSON.stringify(structuredData).replace(
-  /</g,
-  "\\u003c"
-);
 ---
 
 <Layout {title} {description} {ogImage} {canonicalURL}>
   <Fragment slot="head">
     <!-- Override og:type for article pages -->
     <meta property="og:type" content="article" />
+    <meta property="og:locale" content="id_ID" />
 
     {
       pubDatetime && (
@@ -69,11 +100,14 @@ const structuredDataJson = JSON.stringify(structuredData).replace(
         />
       )
     }
+    {section && <meta property="article:section" content={section} />}
+    {keywords.map(tag => <meta property="article:tag" content={tag} />)}
+    <meta name="robots" content="max-image-preview:large" />
 
     <script
       type="application/ld+json"
       is:inline
-      set:html={structuredDataJson}
+      set:html={ldJson(structuredData)}
     />
   </Fragment>
 

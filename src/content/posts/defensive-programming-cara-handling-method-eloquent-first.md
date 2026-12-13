@@ -7,7 +7,8 @@ tags: ["php", "laravel"]
 ---
 
 ## Masalah
-Salah satu method Eloquent yang sering digunakan adalah `first()`. Sesuai yang terdapat dalam [dokumentasi resminya](https://laravel.com/docs/10.x/eloquent#retrieving-single-models), 
+
+Salah satu method Eloquent yang sering digunakan adalah `first()`. Sesuai yang terdapat dalam [dokumentasi resminya](https://laravel.com/docs/10.x/eloquent#retrieving-single-models),
 `first()` digunakan untuk mengambil satu record dari database.
 
 ```php
@@ -20,13 +21,14 @@ Hasilnya, akan muncul error sejuta umat `Trying to get property of non object` k
 
 ## Solusi
 
-Ada beberapa cara agar kode kita tidak error ketika data tidak ditemukan (method `first()` mengembalikan null). 
+Ada beberapa cara agar kode kita tidak error ketika data tidak ditemukan (method `first()` mengembalikan null).
 Beberapa diantaranya:
 
 1. Selalu tambahkan **Guard Clause**
 2. Gunakan `firstOrFail()`
 
 ### Tambahkan _Guard Clause_
+
 _Guard Clause_ adalah kode yang digunakan untuk memastikan suatu prekondisi terpenuhi sebelum bisa melanjutkan ke baris kode berikutnya.
 
 ```php
@@ -39,6 +41,7 @@ if ($user) {
 ```
 
 Atau menggunakan _early return_ untuk menambah _readability_ kode:
+
 ```php
 $user = User::where('email', 'foo@example.com')->first();
 if (!$user) {
@@ -49,9 +52,11 @@ return $user->first_name . ' ' . $user->last_name;
 ```
 
 ### Ganti Dengan `firstOrFail()`
+
 Jika `first()` dipanggil dari Controller dan kondisinya merupakan input dari user, kita bisa menggantinya dengan `firstOrfail`.
 
 Contoh, user mencoba mengakses halaman `http://localhost/user?email=invalid@example.com`:
+
 ```php
 $user = User::where('email', request('email'))->firstOrFail();
 

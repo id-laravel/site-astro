@@ -12,9 +12,9 @@ Merepotkan ??
 
 Tidak juga
 
-Seperti yang sudah pernah saya jelaskan [dalam tulisan lainnya](http://id-laravel.com/kenapa-memilih-laravel/), salah satu hal menarik dari Laravel adalah tentang [Composer](http://getcomposer.org). Composer-lah yang akan mengurusi segala ketergantungan Laravel dengan library lainnya. Dengan kata lain, kita tidak perlu mendownload satu persatu library yang dibutuhkan. Pokoknya terima beres  . **Prinsip kerja Composer sama dengan apt-get di linux atau npm di nodejs**. Karena Composer merupakan sesuatu yang cool dan keren, maka tidak ada salahnya kita install terlebih dahulu.
+Seperti yang sudah pernah saya jelaskan [dalam tulisan lainnya](http://id-laravel.com/kenapa-memilih-laravel/), salah satu hal menarik dari Laravel adalah tentang [Composer](http://getcomposer.org). Composer-lah yang akan mengurusi segala ketergantungan Laravel dengan library lainnya. Dengan kata lain, kita tidak perlu mendownload satu persatu library yang dibutuhkan. Pokoknya terima beres . **Prinsip kerja Composer sama dengan apt-get di linux atau npm di nodejs**. Karena Composer merupakan sesuatu yang cool dan keren, maka tidak ada salahnya kita install terlebih dahulu.
 
-###Install Composer
+### Install Composer
 
 Pengguna Windows bisa langsung download [Composer Installer](http://getcomposer.org/Composer-Setup.exe), jalankan proses instalasi, done.
 
@@ -32,7 +32,7 @@ Metode 2: Download laravel + <code>composer update</code>
 
 Metode 3: Download laravel dan semua dependensi yang dibutuhkan
 
-###Metode 1:  Via <code>composer create-project</code> (recommended)
+### Metode 1: Via <code>composer create-project</code> (recommended)
 
 Buka terminal, console, atau command prompt, masuk ke webroot folder Anda dan jalankan perintah berikut untuk setup aplikasi Laravel:
 
@@ -41,13 +41,13 @@ Buka terminal, console, atau command prompt, masuk ke webroot folder Anda dan ja
 Composer akan bekerja untuk Anda, mendownload laravel versi terakhir beserta semua library yang dibutuhkan.
 
 <figure>
-	<img src="missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/laravel-installation-process.png" alt=""  />
+![](missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/laravel-installation-process.png)
 	<figcaption>Proses instalasi laravel</figcaption>
 </figure>
 
 Jika sudah selesai, buka http://localhost/sampleApp/public, apa yang Anda lihat?
 
-###Metode 2: download laravel dan install dependensi menggunakan <code>composer install</code>
+### Metode 2: download laravel dan install dependensi menggunakan <code>composer install</code>
 
 Download [laravel versi terbaru langsung dari github](http://github.com/laravel/laravel/archive/master.zip). Ekstrak file zip tersebut ke dalam folder sampleApp di webroot Anda. Selanjutnya buka terminal/console/command prompt, masuk ke folder tersebut dan jalankan perintah:
 
@@ -59,7 +59,7 @@ atau
 
 Tunggu sampai Composer selesai bekerja, lalu buka http://localhost/sampleApp/public, apa yang Anda lihat?
 
-###Metode 3: Download laravel dan semua dependensi yang dibutuhkan
+### Metode 3: Download laravel dan semua dependensi yang dibutuhkan
 
 Jika Anda masih bertanya-tanya kenapa Laravel tidak seperti framework lainnya yang tinggal download, ekstrak, jalankan aplikasi, maka metode yang ketiga ini bisa sedikit menghibur Anda. Kebetulan ada orang baik diluar sana yang sudah melakukan setup laravel dan mendownload semua dependensi yang diperlukan (artinya orang tersebut sudah melakukan entah metode 1 atau metode 2). Anda bisa mendownload file yang sudah lengkap tersebut [disini](https://github.com/mandado/laravel-preloaded/archive/master.zip). Selanjutnya ekstrak file tersebut dan pindahkan isinya ke folder sampeApp di webroot Anda.
 
@@ -68,10 +68,10 @@ Jika sudah, buka http://localhost/sampleApp/public, apa yang Anda lihat?
 **Perhatian**
 Cara ini tidak dianjurkan karena file tersebut tidak dijamin up to date. Artinya bisa jadi file yang Anda download bukan merupakan Laravel versi terbaru. Pun demikian dengan library lainnya. Tapi masih oke lah jika Anda hanya sekedar ingin coba-coba.
 
-###Welcome To Laravel
+### Welcome To Laravel
 
 <figure>
-	<img src="missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/laravel-welcome.png" alt=""   />
+![](missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/laravel-welcome.png)
 	<figcaption>Selamat datang di laravel</figcaption>
 </figure>
 

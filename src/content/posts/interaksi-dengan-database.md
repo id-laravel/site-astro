@@ -24,7 +24,7 @@ struktur sebagai berikut:
 Tidak perlu khawatir jika Anda merasa cukup malas untuk membuat tablenya sendiri
 karena di bawah ini sudah script sql-nya (ups, mysql only ya :D):
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
 CREATE TABLE `post` (
   `id` int(11) unsigned NOT NULL AUTO_INCREMENT,
   `title` varchar(255) DEFAULT NULL,
@@ -39,9 +39,7 @@ VALUES
 	(1, 'Halo bro', 'content 1', 2, 'publish'),
 	(2, 'Basic Routing', 'content 2', 10, 'publish'),
 	(3, 'Nested Layout Menggunakan Blade', 'content 3', 1, 'draft');
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
+```
 
 ### Konfigurasi database
 
@@ -55,7 +53,7 @@ MySQL), silakan edit nama database, username, dan password.
 
 Konfigurasi saya terlihat seperti di bawah ini:
 
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
 ...
 	'connections' => array(
 
@@ -72,9 +70,7 @@ Konfigurasi saya terlihat seperti di bawah ini:
 			'prefix'    => '',
 		),
 ...
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-
+```
 
 ### Interaksi ke database
 
@@ -90,8 +86,6 @@ menyediakan tiga buah cara untuk berinteraksi denga basis data:
 Cara pertama tidak dianjurkan, cara kedua boleh dilakukan, dan cara ketiga
 adalah yang paling umum digunakan. Kecuali Anda sudah cukup sakti dan memiliki alasan kuat, selalu gunakan cara yang ketiga. Kenapa? Hmm, saat ini percaya saja dulu.
 Nanti kita bahas lebih lanjut di tulisan lainnya ;)
-
-
 
 ### Raw Query
 
@@ -130,8 +124,8 @@ Untuk melakukan query ke database, kita bisa menggunakan class `DB` yang sudah t
 
 Yang perlu diperhatikan adalah, kita bisa melakukan binding parameter dengan menggunakan karakter '?' dalam query, kemudian kita tambahkan parameter kedua berupa array yang berisi value yang ingin kita passing. Ingat, urutan substitusi yang dilakukan sesuai dengan urutan karakter '?'. Jadi, karakter '?' pertama akan digantikan dengan elemen array pertama, dan seterusnya.
 
-
 ### Query Builder
+
 Jika Anda pernah menggunakan [Code Igniter](http://codeigniter.com) sebelumnya, selamat, pasti Anda sangat familiar dengan query builder (kalau di CI biasa disebut dengan Active Record). Query builder menyediakan cara yang lebih nyaman dan konsisten untuk melakukan query ke database. Lebih nyaman karena kode menjadi lebih enak ditulis dan dibaca, lebih konsisten karena Anda tidak perlu mengkhawatirkan perbedaan native query yang mungkin ada antara sistem database yang satu dengan yang lain. Sekali Anda menggunakan query builder, maka query dijamin berjalan dengan baik di semua database yang didukung oleh laravel.
 
 Masih menggunakan contoh tabel `post` di atas, kita bisa melakukan berbagai macam query sebagai berikut:
@@ -164,6 +158,7 @@ Masih menggunakan contoh tabel `post` di atas, kita bisa melakukan berbagai maca
     $posts = DB::table('post')->skip(1)->take(1)->get();
 
 ### Eloquent ORM
+
 Jika Anda perhatikan pada dua cara sebelumnya, kembalian dari query yang dihasilkan baik oleh `Raw Query` maupun `Query Builder` adalah sama-sama `StdClass Object`.
 Perhatikan kembali contoh contoh berikut:
 
@@ -330,8 +325,8 @@ Sedangkan untuk menghapus row tertentu, `Eloquent` sudah menyediakan fungsi `del
     // menghapus banyak row sekaligus
     Post::where('status', 'draft')->delete();
 
-
 ### Kesimpulan
+
 Yup, sekarang kita sudah bisa melakukan query ke database memanfaatkan fitur-fitur yang sudah disediakan oleh laravel. Dari ketiga cara tersebut, menggunakan ORM adalah cara yang paling direkomendasikan karena lebih fleksibel, kode lebih terorganisir dan mudah dipahami, dan tentunya lebih OOP.
 
 Tetapi terkadang ada kasus dimana ORM memiliki kelemahan, terutama dalam segi performansi, yaitu ketika berhubungan dengan data yang sangat banyak (jutaan row). Untuk kasus tersebut, Anda selalu memiliki pilihan untuk menggunakan dua metode lainnya.

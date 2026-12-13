@@ -8,12 +8,12 @@ tags: ["laravel"]
 
 ## Apa Itu jExcel?
 
-jExcel adalah sebuah library Javascript untuk menampilkan data menyerupai *spreadsheet* atau *excel*. Ada kalanya mekanisme CRUD seperti di excel, dimana pengguna bisa langsung melakukan *editing* dan penambahan *row* dengan cepat, lebih disukai karena tidak ribet ketika melakukan banyak perubahan.
+jExcel adalah sebuah library Javascript untuk menampilkan data menyerupai _spreadsheet_ atau _excel_. Ada kalanya mekanisme CRUD seperti di excel, dimana pengguna bisa langsung melakukan _editing_ dan penambahan _row_ dengan cepat, lebih disukai karena tidak ribet ketika melakukan banyak perubahan.
 
 Tutorial kali ini akan membahas cara melakukan CRUD secara sederhana menggunakan jExcel, yang meliputi:
 
 1. Menampilkan data
-2. Input bulk data 
+2. Input bulk data
 3. Validasi data
 4. Edit data
 5. Hapus data
@@ -30,7 +30,7 @@ Silakan buat migration dan seeder sendiri atau bisa mencoba hasil akhirnya di ht
 
 ## Menampilkan Data
 
-[jExcel](https://bossanova.uk/jexcel/v3/) adalah *library frontend*, jadi untuk mencobanya kita harus menyiapkan sebuah halaman index terlebih dahulu.
+[jExcel](https://bossanova.uk/jexcel/v3/) adalah _library frontend_, jadi untuk mencobanya kita harus menyiapkan sebuah halaman index terlebih dahulu.
 
 ### Tambah Route
 
@@ -75,25 +75,27 @@ Menampilkan jExcel di view cukup dilakukan dalam 4 langkah mudah:
 4. Definisikan kolom
 
 ```html
-@extends('ui::layouts.centered')
-@section('content')
+@extends('ui::layouts.centered') @section('content')
 
-    <h2 class="ui header">Daftar Mobil</h2>
+<h2 class="ui header">Daftar Mobil</h2>
 
-    <!-- step 1: placeholder -->
-    <div id="spreadsheet"></div>
+<!-- step 1: placeholder -->
+<div id="spreadsheet"></div>
 
-@endsection
+@endsection @push('script') // step 2: include aset-aset jExcel
 
-@push('script')
+<link
+  rel="stylesheet"
+  href="https://bossanova.uk/jexcel/v3/jexcel.css"
+  type="text/css"
+/>
 
-    // step 2: include aset-aset jExcel
-    
-    <link rel="stylesheet" href="https://bossanova.uk/jexcel/v3/jexcel.css" type="text/css"/>
-    
-    <link rel="stylesheet" href="https://bossanova.uk/jsuites/v2/jsuites.css" type="text/css"/>
+<link
+  rel="stylesheet"
+  href="https://bossanova.uk/jsuites/v2/jsuites.css"
+  type="text/css"
+/>
 
-    
 @endpush
 ```
 
@@ -102,8 +104,6 @@ View di atas menggunakan template dari [laravolt/ui](https://github.com/laravolt
 Sampai disini, kita berhasil menampilkan data dalam bentuk spreadsheet menggunakan jExcel. Bukan hanya menampilkan, jExcel juga sudah menyediakan fungsi-fungsi layaknya excel seperti menambah/menghapus kolom dan row, mengedit data secara inline, hingga menyimpan data dalam format CSV. Semuanya tersedia tanpa perlu banyak koding. Maknyuss.
 
 ![image-20191015131247354](/uploads/image-20191015131247354-1119970.png)
-
-
 
 ## Input Bulk Data
 
@@ -128,66 +128,60 @@ Route::post('mobil', 'MobilController@store')->name('mobil.store');
     {
         return view('mobil.create');
     }
-    
+
     public function store()
     {
     		dd(request()->all());
     }
+
 ### View
 
 ```html
-@extends('ui::layouts.centered')
-@section('content')
-
-    {!! form()->open(route('mobil.store'))->id('formMobil') !!}
-    <input type="hidden" name="data" id="data">
-    <h2 class="ui header">Daftar Mobil</h2>
-    <div id="spreadsheet"></div>
-    <div class="ui divider hidden"></div>
-    {!! form()->submit('Submit') !!}
-    {!! form()->close() !!}
-
-
-@endsection
-
+@extends('ui::layouts.centered') @section('content') {!!
+form()->open(route('mobil.store'))->id('formMobil') !!}
+<input type="hidden" name="data" id="data" />
+<h2 class="ui header">Daftar Mobil</h2>
+<div id="spreadsheet"></div>
+<div class="ui divider hidden"></div>
+{!! form()->submit('Submit') !!} {!! form()->close() !!} @endsection
 @push('script')
-    
-    <link rel="stylesheet" href="https://bossanova.uk/jexcel/v3/jexcel.css" type="text/css"/>
-    
-    <link rel="stylesheet" href="https://bossanova.uk/jsuites/v2/jsuites.css" type="text/css"/>
 
-    
+<link
+  rel="stylesheet"
+  href="https://bossanova.uk/jexcel/v3/jexcel.css"
+  type="text/css"
+/>
+
+<link
+  rel="stylesheet"
+  href="https://bossanova.uk/jsuites/v2/jsuites.css"
+  type="text/css"
+/>
+
 @endpush
 ```
 
-Ada sedikit perbedaan untuk halaman create ini. 
+Ada sedikit perbedaan untuk halaman create ini.
 
 Pertama, kita bungkus `<div id="spreadsheet">` dalam sebuah form. Ini nanti berguna untuk mengirim data dari jExcel ke server secara normal.
 
 ```html
-{!! form()->open(route('mobil.store'))->id('formMobil') !!}
-...
+{!! form()->open(route('mobil.store'))->id('formMobil') !!} ...
 <div id="spreadsheet"></div>
-...
-{!! form()->submit('Submit') !!}
-{!! form()->close() !!}
+... {!! form()->submit('Submit') !!} {!! form()->close() !!}
 ```
 
-
-
-Kedua, ada sebuah *hidden field* untuk menampung data dari jExcel.
+Kedua, ada sebuah _hidden field_ untuk menampung data dari jExcel.
 
 ```html
-<input type="hidden" name="data" id="data">
+<input type="hidden" name="data" id="data" />
 ```
 
 Ketiga, kita inisiasi spreadsheet dengan 10 baris kosong, agar tampak labih natural seperti file excel pada umumnya.
 
 ```javascript
-$('#spreadsheet').jexcel('insertRow', 10, 0);
+$("#spreadsheet").jexcel("insertRow", 10, 0);
 ```
-
-
 
 Kode view di atas akan menghasilkan tampilan awal seperti ini:
 
@@ -199,9 +193,9 @@ Keempat, ada satu potongan kode yang berfungsi untuk mendapatkan data yang diinp
 
 ```javascript
 $(function () {
-  $('#formMobil').submit(function (event) {
-    var data = $('#spreadsheet').jexcel('getData');
-    $('#data').val(JSON.stringify(data));
+  $("#formMobil").submit(function (event) {
+    var data = $("#spreadsheet").jexcel("getData");
+    $("#data").val(JSON.stringify(data));
   });
 });
 ```
@@ -214,7 +208,7 @@ Ketika form disubmit, data yang ditangkat di server memiliki format sebagai beri
 
 ![image-20191015142830765](/uploads/image-20191015142830765.png)
 
-Tidak ada yang salah disini, karena memang di bagian sebelumnya kita sudah mengubah data dari javascript array menjadi JSON string. Yang perlu kita lakukan hanyalah mengubah kembali (deserialize) data tersebut ke bentuk array yang dikenali PHP. Fungsi `json_decode` *will do the trick*.
+Tidak ada yang salah disini, karena memang di bagian sebelumnya kita sudah mengubah data dari javascript array menjadi JSON string. Yang perlu kita lakukan hanyalah mengubah kembali (deserialize) data tersebut ke bentuk array yang dikenali PHP. Fungsi `json_decode` _will do the trick_.
 
 ```php
 dd(json_decode(request()->get('data')));
@@ -266,20 +260,20 @@ Jalankan perintah:
 php artisan make:request Mobil/Store
 ```
 
-Selanjutnya *inject* form request tersebut ke method `store`:
+Selanjutnya _inject_ form request tersebut ke method `store`:
 
 ```php
 use App\Http\Requests\Mobil\Store;
 
 ...
-  
+
 public function store(Store $request)
 {
-  
+
 }
 ```
 
-Langkah berikutnya adalah mengolah data untuk proses validasi. Laravel sendiri sudah menyediakan mekanisme untuk [memvalidasi array](https://laravel.com/docs/master/validation#validating-arrays).  Yang kita perlukan hanyalah menambahkan wildcard `*`:
+Langkah berikutnya adalah mengolah data untuk proses validasi. Laravel sendiri sudah menyediakan mekanisme untuk [memvalidasi array](https://laravel.com/docs/master/validation#validating-arrays). Yang kita perlukan hanyalah menambahkan wildcard `*`:
 
 ###### app/Http/Requests/Mobil/Store.php
 
@@ -299,7 +293,7 @@ public function rules()
 
 ```
 
-Setelah validasi siap, kita lakukan langkah terakhir, yaitu mengolah data agar sesuai format yang diharapkan oleh Laravel. Untuk kebutuhan ini, kita bisa menambah *method* `prepareForValidation` di form request yang sudah kita buat.
+Setelah validasi siap, kita lakukan langkah terakhir, yaitu mengolah data agar sesuai format yang diharapkan oleh Laravel. Untuk kebutuhan ini, kita bisa menambah _method_ `prepareForValidation` di form request yang sudah kita buat.
 
 Kita ingin mengubah ini:
 
@@ -353,7 +347,7 @@ public function prepareForValidation()
 }
 ```
 
-Sekarang, `$request->data` sudah memiliki format yang *eloquent friendly*:
+Sekarang, `$request->data` sudah memiliki format yang _eloquent friendly_:
 
 ![image-20191016081557854](/uploads/image-20191016081557854-1188559.png)
 
@@ -374,7 +368,7 @@ public function store(Store $request)
 
 > Jangan lupa untuk menambahkan `$fillable` di model `Mobil` agar tidak kena `MassAssignmentException`.
 
-Untuk mengubah pesan error agar lebih *user friendly*, kita bisa tambahkan method `messages()` di form request:
+Untuk mengubah pesan error agar lebih _user friendly_, kita bisa tambahkan method `messages()` di form request:
 
 ```php
 public function messages()
@@ -390,8 +384,6 @@ public function messages()
 
 Sampai sini kita sudah berhasil memvalidasi form agar data yang masuk ke database tidak kotor. Meskipun begitu, masih ada satu isu yang cukup mengganggu, yaitu **menampilkan kembali hasil inputan sebelumnya jika ada validasi yang gagal**. Anda bisa mencoba sendiri untuk latihan atau bisa melihat solusinya di https://github.com/berbageek/jexcel-crud/commit/43fb705603c4cf1e5762e568586d82118be0440c.
 
-
-
 ## Penutup
 
 Sejauh ini kita sudah berhasil menyelesaikan 3 dari 5 target:
@@ -400,7 +392,7 @@ Sejauh ini kita sudah berhasil menyelesaikan 3 dari 5 target:
 2. Input bulk data ✅
 3. Validasi ✅
 4. Edit data
-5. Hapus data 
+5. Hapus data
 
 Poin 5 dan 6 akan dibahas lebih lanjut di [bagian kedua](/post/laravel-crud-memakai-jexcel-2/).
 

@@ -6,6 +6,7 @@ import PostIndex from "@/components/PostIndex.astro";
 import IndexFilters from "@/components/IndexFilters.astro";
 import { categoriesWithCounts, getPosts } from "@/lib/posts";
 import config from "@/config";
+import { breadcrumbList, ldJson, originOf, siteNodes } from "@/lib/jsonld";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -19,12 +20,34 @@ const { category } = Astro.props;
 const all = await getPosts();
 const posts = all.filter(post => post.data.tags.includes(category.slug));
 const categories = categoriesWithCounts(all);
+const pageLd = ldJson({
+  "@context": "https://schema.org",
+  "@graph": [
+    ...siteNodes(originOf(Astro.site)),
+    {
+      "@type": "CollectionPage",
+      name: category.name,
+      description: category.description,
+      url: new URL(`kategori/${category.slug}/`, originOf(Astro.site)).href,
+      inLanguage: "id",
+      isPartOf: { "@id": `${originOf(Astro.site)}#website` },
+    },
+    breadcrumbList([
+      { name: "Catatan", url: originOf(Astro.site) },
+      {
+        name: category.name,
+        url: new URL(`kategori/${category.slug}/`, originOf(Astro.site)).href,
+      },
+    ]),
+  ],
+});
 ---
 
 <Layout
   title={`${category.name} | ${config.site.title}`}
   description={category.description}
 >
+  <script slot="head" type="application/ld+json" is:inline set:html={pageLd} />
   <Header />
   <main
     id="main-content"

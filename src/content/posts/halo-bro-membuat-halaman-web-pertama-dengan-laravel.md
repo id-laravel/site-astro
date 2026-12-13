@@ -17,7 +17,6 @@ Untuk lebih jelasnya, mari kita buat sebuah halaman selamat datang dengan URL [h
 
 Buka file `app/routes.php`, lalu tambahkan kode untuk routing:
 
-
     Route::get('/halo', function()
     {
         return "Halo, bro";
@@ -34,7 +33,6 @@ Dalam konsep MVC biasanya sebuah URL dipetakan ke sebuah `controller`, dan karen
 Buka kembali file `app/routes.php`, lalu tambahkan `router` baru:
 
     Route::get('/halo-juga', 'SiteController@haloJuga');
-
 
 Penjelasan dari kode di atas, jika ada yang meminta url **/halo-juga**, maka laravel akan mengeksekusi fungsi `haloJuga()` di dalam `SiteController`. Nah, karena SiteController-nya belum ada, maka langkah selanjutnya adalah membuat `controller`.
 
@@ -61,7 +59,6 @@ Pada contoh di atas, kita cuma menampilkan string sederhana ke browser. Ngomong-
             halo juga, bro
         </body>
     </html>
-
 
 Tugas Anda selanjutya adalah memodifkasi contoh yang sudah diberikan, sehingga bisa menghasilkan tag html yang lengkap.
 

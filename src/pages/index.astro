@@ -6,8 +6,10 @@ import PostIndex from "@/components/PostIndex.astro";
 import IndexFilters from "@/components/IndexFilters.astro";
 import StartHere from "@/components/StartHere.astro";
 import { START_HERE } from "@/lib/start-here";
+import { getPostUrl } from "@/utils/getPostPaths";
 import { categoriesWithCounts, dayKey, getPosts } from "@/lib/posts";
 import { site } from "@/lib/site";
+import { ldJson, originOf, siteNodes } from "@/lib/jsonld";
 
 const posts = await getPosts();
 const categories = categoriesWithCounts(posts);
@@ -15,9 +17,32 @@ const newest = dayKey(posts[0].data.pubDatetime).slice(0, 4);
 const start = START_HERE.map(id => posts.find(post => post.id === id)).filter(
   post => post !== undefined
 );
+const pageLd = ldJson({
+  "@context": "https://schema.org",
+  "@graph": [
+    ...siteNodes(originOf(Astro.site)),
+    {
+      "@type": "Blog",
+      "@id": `${originOf(Astro.site)}#blog`,
+      url: originOf(Astro.site),
+      name: "Catatan Laravel berbahasa Indonesia",
+      inLanguage: "id",
+      isPartOf: { "@id": `${originOf(Astro.site)}#website` },
+      publisher: { "@id": `${originOf(Astro.site)}#organization` },
+      blogPost: posts.slice(0, 10).map(post => ({
+        "@type": "BlogPosting",
+        headline: post.data.title,
+        url: new URL(getPostUrl(post.id, post.filePath), originOf(Astro.site))
+          .href,
+        datePublished: post.data.pubDatetime.toISOString(),
+      })),
+    },
+  ],
+});
 ---
 
 <Layout>
+  <script slot="head" type="application/ld+json" is:inline set:html={pageLd} />
   <Header />
   <main
     id="main-content"

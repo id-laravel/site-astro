@@ -6,7 +6,7 @@ description: "Fitur autocomplete merupakan fitur yang tidak bisa dipisahkan dari
 tags: ["laravel", "tooling"]
 ---
 
-Fitur autocomplete merupakan fitur yang tidak bisa dipisahkan dari programmer untuk saat ini. Dengan fitur ini memungkinkan proses membuat aplikasi atau program yang kita buat menjadi lebih cepat dan efisien. Hal ini karena kita tidak perlu menulis secara manual kode yang akan kita buat, melainkan kode tersebut akan dilakukan secara otomatis oleh fitur autocomplete ini. Selain membuat proses membuat aplikasi menjadi lebih cepat, autocomplete juga dapat meminimalkan kesalahan ketik ketika kita sedang *ngoding*.
+Fitur autocomplete merupakan fitur yang tidak bisa dipisahkan dari programmer untuk saat ini. Dengan fitur ini memungkinkan proses membuat aplikasi atau program yang kita buat menjadi lebih cepat dan efisien. Hal ini karena kita tidak perlu menulis secara manual kode yang akan kita buat, melainkan kode tersebut akan dilakukan secara otomatis oleh fitur autocomplete ini. Selain membuat proses membuat aplikasi menjadi lebih cepat, autocomplete juga dapat meminimalkan kesalahan ketik ketika kita sedang _ngoding_.
 
 ![](/uploads/2wagk.jpeg)
 
@@ -14,9 +14,7 @@ Untuk menggunakan fitur autocomplete ini, programmer harus menggunakan code edit
 
 Fitur autocomplete di IDE keluarga Jetbrains bisa dikatakan sangat powerful dibandingkan dengan code editor yang lain. Ketika pertama kali membuka IDE Jetbrains, dia akan melakukan indexing terhadap semua kodingan kita sehingga semua kelas maupun method dapat langsung terindeks sehingga membuat fitur autocomplete ini dapat bekerja dengan sempurna.
 
-Akan tetapi tidak ada kesempurnaan di dunia ini, termasuk dunia IDE. Autocomplete di Jetbrains ataupun di code editor lain tidak bisa melakukan fitur autocomplete pada kode yang bersifat *magic*. Salah satu framework populer di PHP sekarang yang bisa dikatakan banyak terdiri dari *magic* adalah Laravel. Akan tetapi, ada salah satu package di Laravel yang berguna untuk mengatasi kekurangan tersebut, yaitu package Laravel IDE Helper.
-
-
+Akan tetapi tidak ada kesempurnaan di dunia ini, termasuk dunia IDE. Autocomplete di Jetbrains ataupun di code editor lain tidak bisa melakukan fitur autocomplete pada kode yang bersifat _magic_. Salah satu framework populer di PHP sekarang yang bisa dikatakan banyak terdiri dari _magic_ adalah Laravel. Akan tetapi, ada salah satu package di Laravel yang berguna untuk mengatasi kekurangan tersebut, yaitu package Laravel IDE Helper.
 
 ## Cara Instalasi
 
@@ -28,9 +26,9 @@ Langsung saja mari kita praktikan cara instalasi Laravel IDE Helper di Laravel b
    composer require --dev barryvdh/laravel-ide-helper
    ```
 
-   Kenapa kita menggunakan opsi `--dev` disini ? Ini karena Laravel Ide Helper ini cuman berguna ketika kita mendevelop aplikasi saja dan tidak berguna ketika aplikasi kita ada di mode *production* ataupun *staging*.
+   Kenapa kita menggunakan opsi `--dev` disini ? Ini karena Laravel Ide Helper ini cuman berguna ketika kita mendevelop aplikasi saja dan tidak berguna ketika aplikasi kita ada di mode _production_ ataupun _staging_.
 
-2. Load package secara manual pada mode selain *production* dengan cara mendaftarkannya pada file `AppServiceProvider` di method `register()`
+2. Load package secara manual pada mode selain _production_ dengan cara mendaftarkannya pada file `AppServiceProvider` di method `register()`
 
    ```php
    public function register()
@@ -43,8 +41,6 @@ Langsung saja mari kita praktikan cara instalasi Laravel IDE Helper di Laravel b
    ```
 
 3. Instalasi sudah selesai.
-
-   
 
 ## Penggunaan
 
@@ -73,13 +69,9 @@ Setelah proses instalasi Laravel IDE Helper di atas selesai, maka untuk cara men
   - magic `where*` : akan tersedia autocomplete untuk whereNamaKolom, contoh `User::whereName(...)`
   - magic `*_count` : akan tersedia autocomple untuk `*_count` ketika menggunakan fitur Eloquent [`::withCount`](https://laravel.com/docs/master/eloquent-relationships#counting-related-models).
 
-  
-
 - `php artisan ide-helper:meta`
 
   Berguna untuk fitur autocomplate dari IoC Contrainer, contohnya ketika pemanggilan `app('events')` akan mereturn object `Illuminate\Events\Dispatcher`.
-
-  
 
 ## Bonus Tips
 
@@ -96,7 +88,7 @@ Supaya lebih ringkas ketika kita ingin menjalankan ketiga perintah di atas sekal
 }
 ```
 
-​	Setelah itu, kita dapat menjalankan `composer ide-helper`
+​ Setelah itu, kita dapat menjalankan `composer ide-helper`
 
 ## Faq
 
@@ -106,10 +98,8 @@ Menurut saya harus dimasukkan ke `.gitignore` karena tidak semua programmer dala
 
 ## Link Terkait
 
--    Github Laravel Ide Helper : https://github.com/barryvdh/laravel-ide-helper
+- Github Laravel Ide Helper : https://github.com/barryvdh/laravel-ide-helper
 
--    https://madewithlaravel.com/laravel-ide-helper
+- https://madewithlaravel.com/laravel-ide-helper
 
-     
-
-Oke, begitulah cara instalasi dan penggunaan dari package Laravel IDE Helper. Semoga dengan adanya tutorial ini dapat meningkatkan kecepatan *ngoding*  kita sekaligus mengurangi kesalah ketik kita ketika mendevelop suatu aplikasi.
+Oke, begitulah cara instalasi dan penggunaan dari package Laravel IDE Helper. Semoga dengan adanya tutorial ini dapat meningkatkan kecepatan _ngoding_ kita sekaligus mengurangi kesalah ketik kita ketika mendevelop suatu aplikasi.

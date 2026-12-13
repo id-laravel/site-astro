@@ -8,9 +8,9 @@ tags: ["laravel"]
 
 > Artikel ini untuk Laravel 5.0, jika Anda memakai Laravel 5.1 silakan baca [Autentikasi Default Laravel 5.1](/post/autentikasi-default-laravel-5-1/).
 
-Satu hal yang hampir pasti kita jumpai ketika membuat sebuah website adalah proses autentikasi yang meliputi login, logout, registrasi, dan reset password. Fungsi-fungsi standard seperti itu biasanya cukup *straightforward* (tidak ribet) dan mudah diimplementasi. Tetapi harus membuat fungsi tersebut berulang-ulang setiap kali memulai suatu proyek jelas bukan pilihan yang bagus.
+Satu hal yang hampir pasti kita jumpai ketika membuat sebuah website adalah proses autentikasi yang meliputi login, logout, registrasi, dan reset password. Fungsi-fungsi standard seperti itu biasanya cukup _straightforward_ (tidak ribet) dan mudah diimplementasi. Tetapi harus membuat fungsi tersebut berulang-ulang setiap kali memulai suatu proyek jelas bukan pilihan yang bagus.
 
-Programmer yang berpengalaman biasanya sudah mempunyai senjata berupa template aplikasi (*base application*) dengan fungsi-fungsi standard di dalamnya yang bisa digunakan kembali (*reuse*). Nah, bagi Anda yang belum memilikinya bisa memanfaatkan proses autentikasi bawaan Laravel yang memang sudah disediakan secara default. Kita tinggal memakai dan atau memodifikasinya sesuai keperluan. 
+Programmer yang berpengalaman biasanya sudah mempunyai senjata berupa template aplikasi (_base application_) dengan fungsi-fungsi standard di dalamnya yang bisa digunakan kembali (_reuse_). Nah, bagi Anda yang belum memilikinya bisa memanfaatkan proses autentikasi bawaan Laravel yang memang sudah disediakan secara default. Kita tinggal memakai dan atau memodifikasinya sesuai keperluan.
 
 Mari kita coba bersama-sama.
 
@@ -20,14 +20,14 @@ Pastikan konfigurasi database Anda sudah benar karena Laravel akan menggunakanny
 
 Buka console/command prompt/terminal, masuk ke folder instalasi laravel dan ketikkan:
 
-	php artisan migrate
-	
+    php artisan migrate
+
 Laravel akan menjalankan migrasi database, jika berhasil maka seharusnya Anda melihat pesan seperti ini:
 
-	Migration table created successfully.
-	Migrated: 2014_10_12_000000_create_users_table
-	Migrated: 2014_10_12_100000_create_password_resets_table
-	
+    Migration table created successfully.
+    Migrated: 2014_10_12_000000_create_users_table
+    Migrated: 2014_10_12_100000_create_password_resets_table
+
 Cek database Anda untuk mempelajari struktur tabel yang dihasilkan.
 
 ## Registrasi User
@@ -46,13 +46,13 @@ Setelah berhasil melakukan registrasi, Anda bisa mencoba login dengan mengakses 
 
 ## Reset Password
 
-Tidak perlu kuatir jika pengguna aplikasi Anda lupa dengan passwordnya sendiri karena Laravel juga sudah menyedikan fitur untuk menangani hal tersebut, dengan memanfaatkan email. 
+Tidak perlu kuatir jika pengguna aplikasi Anda lupa dengan passwordnya sendiri karena Laravel juga sudah menyedikan fitur untuk menangani hal tersebut, dengan memanfaatkan email.
 
 Sama seperti cara kerja kebanyakan aplikasi web, user yang lupa password akan diminta untuk mengisikan alamat emailnya. Selanjutnya Laravel akan mengrimkan link untuk mengganti password melalui email tersebut.
 
 ![Halaman reset password Laravel](missing:///images/halaman-reset-password-laravel.png)
 
-Karena link reset password dikirim lewat email, maka pastikan konfigurasi *mail driver* Anda sudah benar (cek file `config/mail.php`). Untuk kasus ini, saya menggunakan layanan [https://mailtrap.io](https://mailtrap.io) sebagai SMTP server.
+Karena link reset password dikirim lewat email, maka pastikan konfigurasi _mail driver_ Anda sudah benar (cek file `config/mail.php`). Untuk kasus ini, saya menggunakan layanan [https://mailtrap.io](https://mailtrap.io) sebagai SMTP server.
 
 ![Email reset password Laravel](missing:///images/email-reset-password-laravel.png)
 
@@ -62,4 +62,4 @@ Buka link yang dikirim ke email, maka Anda akan menjumpai form untuk mengganti p
 
 ## Pesan Sponsor
 
-Kita sudah melihat bersama-sama bagaimana Laravel bisa mempercepat proses development web. Bahkan tanpa harus menulis satu baris kode pun, kita telah mempunyai fitur autentikasi yang berfungsi lengkap dan bisa dipakai di *production site*. Jadi bagaimana, semakin tertarik dengan Laravel? ;)
+Kita sudah melihat bersama-sama bagaimana Laravel bisa mempercepat proses development web. Bahkan tanpa harus menulis satu baris kode pun, kita telah mempunyai fitur autentikasi yang berfungsi lengkap dan bisa dipakai di _production site_. Jadi bagaimana, semakin tertarik dengan Laravel? ;)

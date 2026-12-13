@@ -89,7 +89,9 @@ const host = (href: string) =>
               >
                 <span class="flex items-baseline justify-between gap-4">
                   <span class="text-lg/7 font-medium">
-                    <span class="hl-target">{item.title}</span>
+                    <span class="hl-target decoration-foreground/40 underline decoration-1 underline-offset-4">
+                      {item.title}
+                    </span>
                   </span>
                   <span class="font-meta text-muted-foreground shrink-0 text-xs">
                     {host(item.href)} ↗

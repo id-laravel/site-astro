@@ -14,7 +14,8 @@ Edit file app/config/view.php:
 Ada 3 jenis paginasi yang secara default sudah disediakan oleh laravel 4, yaitu: **slider** dan **simple** (untuk bootstrap 2.x), serta **slider-3** (untuk bootstrap 3).
 
 #### Custom Pagination
-Jika Anda ternyata cukup berani membuat tampilan paginasi sesuai selera sendiri, maka tidak perlu khawatir karena hal tersebut juga dimungkinkan. Cukup ganti `pagination::slider` dengan `elements/custom-pagination`, lalu buat sebuah file baru  `app/views/elements/custom-pagination.php`. Isinya copy paste saja dari default slider yang ada di `vendor/framework/src/Illuminate/Pagination/views/slider.php`, lalu modifikasi sesuai kebutuhan.
+
+Jika Anda ternyata cukup berani membuat tampilan paginasi sesuai selera sendiri, maka tidak perlu khawatir karena hal tersebut juga dimungkinkan. Cukup ganti `pagination::slider` dengan `elements/custom-pagination`, lalu buat sebuah file baru `app/views/elements/custom-pagination.php`. Isinya copy paste saja dari default slider yang ada di `vendor/framework/src/Illuminate/Pagination/views/slider.php`, lalu modifikasi sesuai kebutuhan.
 
     <?php
     	$presenter = new Illuminate\Pagination\BootstrapPresenter($paginator);
@@ -50,7 +51,6 @@ Sebagai contohnya, misalnya jadi seperti ini:
         <span class="btn">{{ $paginator->getCurrentPage() }} / {{ $paginator->getLastPage() }}</span>
         <a href="{{ $nextUrl }}" class="btn"><i class="icon icon-chevron-right"></i></a>
     </div>
-    
 {% endraw %}
 
 Beberapa fungsi yang dimiliki object `$paginator` yang mungkin berguna untuk membuat style paginasi sesuai selera Anda antara lain:

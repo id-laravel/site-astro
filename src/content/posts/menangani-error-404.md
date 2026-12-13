@@ -8,7 +8,6 @@ tags: ["laravel"]
 
 > Ini adalah kode untuk Laravel 4.x
 
-
 ```php
 App::error(function($exception, $code)
 {

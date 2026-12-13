@@ -16,6 +16,7 @@ import {
 import EditPost from "./_components/EditPost.astro";
 import AdjacentPostNav from "./_components/AdjacentPostNav.astro";
 import PostToc from "./_components/PostToc.astro";
+import BackToTop from "./_components/BackToTop.astro";
 import config from "@/config";
 
 export async function getStaticPaths() {
@@ -75,6 +76,22 @@ const dateLabel = new Intl.DateTimeFormat("id-ID", {
   year: "numeric",
 }).format(pubDatetime);
 const ogImage = new URL("default-og.jpg", Astro.site).href;
+const origin = Astro.site?.href ?? "https://id-laravel.com/";
+const pageUrl = canonicalURL ?? new URL(Astro.url.pathname, Astro.site).href;
+const wordCount = (post.body ?? "").split(/\s+/).filter(Boolean).length;
+const firstCategory = tags[0];
+const breadcrumbs = [
+  { name: "Catatan", url: origin },
+  ...(firstCategory
+    ? [
+        {
+          name: categoryName(firstCategory),
+          url: new URL(`kategori/${firstCategory}/`, origin).href,
+        },
+      ]
+    : []),
+  { name: title, url: pageUrl },
+];
 ---
 
 <PostLayout
@@ -85,7 +102,19 @@ const ogImage = new URL("default-og.jpg", Astro.site).href;
   pubDatetime={pubDatetime}
   modDatetime={modDatetime}
   author={post.data.author}
+  headline={title}
+  section={firstCategory ? categoryName(firstCategory) : undefined}
+  keywords={tags.map(categoryName)}
+  wordCount={wordCount}
+  readMinutes={readingMinutes(post)}
+  breadcrumbs={breadcrumbs}
 >
+  <div
+    class="pointer-events-none fixed inset-x-0 top-0 z-40 h-[3px] print:hidden"
+    aria-hidden="true"
+  >
+    <div id="myBar" class="bg-foreground h-full w-0"></div>
+  </div>
   <Header />
 
   <main id="main-content" class="app-layout pt-6" data-pagefind-body>
@@ -223,6 +252,7 @@ const ogImage = new URL("default-og.jpg", Astro.site).href;
     </div>
   </main>
   <Footer />
+  <BackToTop />
 </PostLayout>
 
 <script is:inline data-astro-rerun>

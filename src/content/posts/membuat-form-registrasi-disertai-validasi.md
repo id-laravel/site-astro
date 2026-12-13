@@ -20,15 +20,18 @@ Agar lebih menarik, pura-puranya kita akan membuat sebuah aplikasi [social netwo
 Cukup sederhana kan formnya? Selanjutnya kita bisa mulai koding. Jika ingin ke kamar kecil atau ingin membuat kopi terlebih dahulu, lakukan sekarang karena setelah ini kita akan masuk ke mode serius. Yup, pernyataan saya bahwa membuat social network untuk pengangguran memiliki prospek cerah hanya bercanda belaka dan tidak ada dasar hukumnya :D
 
 ### Langkah 1: Routing
+
 Seperti biasa, mau bikin apapun selalu dimulai dari `routing`. Buka file `app/routes.php` dan tambahkan kode berikut:
 
     Route::get('/register', function()
     {
         return View::make('register');
     });
+
 Jadi nanti kita bisa mengakses form registrasi melalui `http://localhost/laravel/public/register` (atau sesuai dengan penamaan folder Anda sendiri).
 
 ### Langkah 2: View
+
 Karena framework laravel dibuat dengan keindahan, maka form yang akan kita bikin juga harus terlihat indah. Untuk itu diperlukan usaha untuk styling menggunakan CSS. Tapi karena saya terlalu malas untuk membuat CSS sendiri, maka kita gunakan yang sudah ada saja, bukan [bootstrap](http://getbootstrap.com), melainkan [kube css](http://imperavi.com/kube). Kenapa kube? Karena lebih simpel, sederhana, dan tidak begitu terkenal.
 
 Silakan kunjungi situs [imperavi.com/kube/](http://imperavi.com/kube/) dan download filenya. Ekstrak file hasil download, lalu cari file `kube.min.css` dan copy ke folder `public/css`. Jika belum ada folder `css`, silakan dibuat sendiri.
@@ -79,6 +82,7 @@ Oia, jika Anda berhasil seharusnya tampilan formnya seperti ini:
 ![Tampilan Form Registrasi](missing://https://dl.dropboxusercontent.com/u/21271348/id-laravel.com/basic-form/form-registrasi.png)
 
 ### Langkah 3: Persiapkan database
+
 Dengan tampilan seperti di atas, maka kita perlu mempersiapkan tabel untuk menyimpan data user yang melakukan registrasi. Skema yang digunakan adalah sebagai berikut:
 
     CREATE TABLE `users` (
@@ -93,6 +97,7 @@ Dengan tampilan seperti di atas, maka kita perlu mempersiapkan tabel untuk menyi
 > By default, kolom **created_at** dan **updated_at** dibutuhkan laravel untuk menyimpan informasi waktu kapan data disimpan dan dimodifikasi di database.
 
 ### Langkah 4: Submit form
+
 Jika Anda men-submit form tersebut akan ditampilkan pesan error. Hal ini dikarenakan kita belum menambahkan `routing`. Ingat aturannya, mau menambahkan halaman apapun selalu dimulai dengan `routing`.
 
 Ok, sampai sini Anda mungkin bertanya-tanya, bukankah jika ada form dengan atribut `action=""` maka berarti form tersebut akan disubmit ke url yang sama. Lalu bukanlah sebelumnya kita sudah membuat `routing` untuk halaman register? Lalu dimana letak errornya?
@@ -109,6 +114,7 @@ Oleh karena itu kita perlu menambahkan satu `routing` lagi untuk menangani POST 
 Isi kembali form registrasi Anda lalu submit. Anda bisa lihat kita sudah berhasil mendapatkan data yang diisikan di form.
 
 ### Langkah 5: Simpan ke database menggunakan Model
+
 Pada tulisan sebelumnya tentang [interaksi dengan database](http://id-laravel.com/post/interaksi-dengan-database), sudah dijelaskan bahwa salah satu cara untuk menyimpan data ke database adalah dengan menggunakan `Eloquent` ORM. Untuk menggunakan `Eloquent` ORM terlebih dahulu kita harus membuat `Model`. Singkatnya, karena form yang kita gunakan adalah untuk menyimpan data user, maka kita perlu membuat model `User`.
 
 Buka folder `app/models` dan simsalabim... Anda akan menemukan file `User.php` yang isinya kelas untuk `Model` `User`. File tersebut adalah file bawaan dari laravel yang ditujukan untuk keperluan autentikasi user.
@@ -139,6 +145,7 @@ Isi kembali form registrasi kemudian submit. Setelah itu perhatikan tabel users 
 > Fungsi `Hash::make()` berguna untuk melakukan hashing password. Mirip seperti `md5()` yang biasa kita pake di PHP, tetapi jauh lebih aman.
 
 ### Langkah 6: Validasi form
+
 Langkah selanjutnya adalah melakukan validasi sesuai aturan yang sudah kita sepakati di bagian awal tulisan ini. Untuk keperluan tersebut, maka kode di atas perlu kita modifikasi lagi:
 
     Route::post('/register', function()
@@ -183,6 +190,7 @@ Coba buka kembali form registrasi Anda, kosongkan beberapa field atau isi dengan
 Terakhir, coba isi form tersebut dengan data yang benar, maka pesan error tidak akan ditampilkan dan data akan disimpan ke database.
 
 ### Bonus: Menampilkan pesan sukses
+
 Salah satu ciri aplikasi yang baik adalah selalu memberikan feedback kepada user terhadap semua aksi yang dilakukan. Kita sudah menampilkan pesan error ketika user mengisi form dengan tidak benar, maka seharusnya kita juga menampilkan pesan sukses ketika data yang diisi sudah benar dan berhasil disimpan ke database.
 
 Mari kita modifikasi sedikit kode untuk tampilan form registrasi menjadi seperti berikut:

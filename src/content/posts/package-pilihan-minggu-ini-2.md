@@ -9,6 +9,7 @@ tags: ["package"]
 > Kali ini kita akan menampilkan package yang harus dimiliki untuk mempermudah melakukan manipulasi file: membaca/menulis file excel, membuat file pdf, membuat file zip, hingga manipulasi gambar.
 
 ## Laravel Excel
+
 Baca tulis file excel (spreadsheet) tidak pernah semudah ini karena [Laravel Excel](https://github.com/Maatwebsite/Laravel-Excel) menyediakan API untuk export/import spreadsheet khas Laravel: elegan dan mudah dipahami. Saat ini file yang didukung adalah xls, xlsx, dan csv.
 
 Link: [http://www.maatwebsite.nl/laravel-excel/docs](http://www.maatwebsite.nl/laravel-excel/docs)
@@ -26,6 +27,7 @@ Package yang satu ini merupakan favorit para developer untuk memanipulasi gambar
 [http://image.intervention.io/](http://image.intervention.io/)
 
 ## Zipper
+
 Ini adalah wrapper untuk ZipArchive dengan beberapa penambahan fungsi yang sangat bermanfaat. Kamu bisa membuat file archive dalam format zip ataupun sebaliknya, mengekstrak ~~kulit manggis~~ file zip.
 
 [https://github.com/Chumper/Zipper](https://github.com/Chumper/Zipper)
